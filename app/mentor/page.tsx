@@ -1,0 +1,58 @@
+import Link from 'next/link';
+import { LocalTime } from '@/components/local-time';
+import { StatusBadge } from '@/components/status-badge';
+import { describeKind, describeStatus, isPast } from '@/lib/assignments';
+import { requireRole } from '@/lib/auth';
+import { unwrap } from '@/lib/errors';
+
+export default async function TimelinePage()
+{
+  const { supabase } = await requireRole('mentor');
+  const assignments = unwrap(await supabase.from('assignments')
+    .select('id, kind, status, release_at, due_at, completed_at, modules(title)')
+    .order('release_at')
+    .order('created_at'));
+
+  const released = assignments.filter((assignment) => isPast(assignment.release_at));
+  const upcoming = assignments.filter((assignment) => !isPast(assignment.release_at));
+
+  function renderItem(assignment: typeof assignments[number])
+  {
+    return (
+      <li key={assignment.id} className={describeStatus(assignment).tone}>
+        <p className="muted">
+          {isPast(assignment.release_at) ? 'Released' : 'Releases'} <LocalTime iso={assignment.release_at} />
+        </p>
+        <article className="card">
+          <div className="row">
+            <h2>{assignment.modules?.title}</h2>
+            <StatusBadge assignment={assignment} />
+          </div>
+          <p>{describeKind(assignment.kind)} · Due <LocalTime iso={assignment.due_at} /></p>
+          {assignment.completed_at && <p>Completed <LocalTime iso={assignment.completed_at} /></p>}
+          {assignment.status === 'assigned' && (
+            <Link href={`/mentor/assignments/${assignment.id}`}>Change or delete</Link>
+          )}
+        </article>
+      </li>
+    );
+  }
+
+  return (
+    <>
+      <div className="row">
+        <h1>Timeline</h1>
+        <Link className="button" href="/mentor/assign">Assign a module</Link>
+      </div>
+      {assignments.length === 0
+        ? <p>Nothing is assigned yet.</p>
+        : (
+          <ol className="timeline">
+            {released.map(renderItem)}
+            <li className="now"><strong>Now</strong></li>
+            {upcoming.map(renderItem)}
+          </ol>
+        )}
+    </>
+  );
+}
