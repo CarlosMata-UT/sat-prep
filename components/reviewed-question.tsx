@@ -48,15 +48,17 @@ export function ReviewedQuestion({ question, answerLabel, heading: Heading }: Pr
           const tone = letter === question.correct_answer ? 'good' : letter === question.answer ? 'late' : '';
           return (
             <li key={letter} className={`choice ${tone}`}>
-              <strong>{letter}</strong>
+              <span className="letter">{letter}</span>
               <span><Markdown text={choice} inline /></span>
               <em>{describeChoice(letter)}</em>
             </li>
           );
         })}
       </ul>
-      <p><strong>Explanation</strong></p>
-      <Markdown text={question.explanation} />
+      <div className="explanation">
+        <p><strong>Explanation</strong></p>
+        <Markdown text={question.explanation} />
+      </div>
     </li>
   );
 }

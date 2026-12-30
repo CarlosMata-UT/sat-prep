@@ -15,7 +15,7 @@ export default async function HomePage()
   }
 
   return (
-    <main className="narrow">
+    <main className="narrow card">
       <h1>Your account is not set up yet</h1>
       <p>It has no role. Run the seed script, then sign in again.</p>
       <form action={signOut}>

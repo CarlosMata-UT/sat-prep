@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { LocalTime } from '@/components/local-time';
+import { PageHeader } from '@/components/page-header';
 import { StatusBadge } from '@/components/status-badge';
 import { describeKind, describeStatus, isPast } from '@/lib/assignments';
 import { requireRole } from '@/lib/auth';
@@ -20,7 +21,7 @@ export default async function TimelinePage()
   {
     return (
       <li key={assignment.id} className={describeStatus(assignment).tone}>
-        <p className="muted">
+        <p className="when">
           {isPast(assignment.release_at) ? 'Released' : 'Releases'} <LocalTime iso={assignment.release_at} />
         </p>
         <article className="card">
@@ -43,12 +44,9 @@ export default async function TimelinePage()
 
   return (
     <>
-      <div className="row">
-        <h1>Timeline</h1>
-        <Link className="button" href="/mentor/assign">Assign a module</Link>
-      </div>
+      <PageHeader title="Timeline" aside={<Link className="button" href="/mentor/assign">Assign a module</Link>} />
       {assignments.length === 0
-        ? <p>Nothing is assigned yet.</p>
+        ? <p className="empty">Nothing is assigned yet.</p>
         : (
           <ol className="timeline">
             {released.map(renderItem)}

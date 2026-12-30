@@ -1,8 +1,8 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { deleteAssignment, updateAssignment } from '../../actions';
 import { ScheduleFields } from '../../schedule-fields';
 import { ActionForm } from '@/components/action-form';
+import { PageHeader } from '@/components/page-header';
 import { requireRole } from '@/lib/auth';
 import { idOrNotFound } from '@/lib/validation';
 
@@ -21,11 +21,12 @@ export default async function EditAssignmentPage({ params }: PageProps<'/mentor/
 
   return (
     <>
-      <p><Link href="/mentor">Back to timeline</Link></p>
-      <h1>{assignment.modules?.title}</h1>
+      <PageHeader title={assignment.modules?.title} back={{ href: '/mentor', label: 'Timeline' }}>
+        <p>Change or delete this assignment</p>
+      </PageHeader>
       {assignment.status === 'assigned'
         ? (
-          <>
+          <div className="card form-card">
             <ActionForm action={updateAssignment.bind(null, id)} submitLabel="Save changes">
               <ScheduleFields kind={assignment.kind} releaseAt={assignment.release_at} dueAt={assignment.due_at} />
             </ActionForm>
@@ -35,9 +36,9 @@ export default async function EditAssignmentPage({ params }: PageProps<'/mentor/
               confirmText="Delete this assignment?"
               variant="danger"
             />
-          </>
+          </div>
         )
-        : <p>The quiz has already been started, so this assignment can no longer be changed.</p>}
+        : <p className="empty">The quiz has already been started, so this assignment can no longer be changed.</p>}
     </>
   );
 }

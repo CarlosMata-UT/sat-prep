@@ -1,8 +1,8 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { QuestionForm } from '../question-form';
 import { deleteQuestion } from '../../../../actions';
 import { ActionForm } from '@/components/action-form';
+import { PageHeader } from '@/components/page-header';
 import { requireRole } from '@/lib/auth';
 import { choicesSchema, idOrNotFound } from '@/lib/validation';
 
@@ -24,26 +24,28 @@ export default async function EditQuestionPage({ params }: PageProps<'/mentor/mo
 
   return (
     <>
-      <p><Link href={`/mentor/modules/${moduleId}`}>Back to module</Link></p>
-      <h1>Edit question</h1>
-      <p>Changes do not affect quizzes that are already graded.</p>
-      <QuestionForm
-        moduleId={moduleId}
-        question={{
-          id: question.id,
-          skillId: question.skill_id,
-          prompt: question.prompt,
-          choices: choicesSchema.parse(question.choices),
-          answer: question.answer_keys?.answer,
-          explanation: question.answer_keys?.explanation,
-        }}
-      />
-      <ActionForm
-        action={deleteQuestion.bind(null, moduleId, questionId)}
-        submitLabel="Delete question"
-        confirmText="Delete this question?"
-        variant="danger"
-      />
+      <PageHeader title="Edit question" back={{ href: `/mentor/modules/${moduleId}`, label: 'Module' }}>
+        <p>Changes do not affect quizzes that are already graded.</p>
+      </PageHeader>
+      <div className="card">
+        <QuestionForm
+          moduleId={moduleId}
+          question={{
+            id: question.id,
+            skillId: question.skill_id,
+            prompt: question.prompt,
+            choices: choicesSchema.parse(question.choices),
+            answer: question.answer_keys?.answer,
+            explanation: question.answer_keys?.explanation,
+          }}
+        />
+        <ActionForm
+          action={deleteQuestion.bind(null, moduleId, questionId)}
+          submitLabel="Delete question"
+          confirmText="Delete this question?"
+          variant="danger"
+        />
+      </div>
     </>
   );
 }

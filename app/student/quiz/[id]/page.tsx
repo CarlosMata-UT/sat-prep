@@ -1,6 +1,7 @@
 import { notFound, redirect } from 'next/navigation';
 import { QuizForm } from './quiz-form';
 import { Markdown } from '@/components/markdown';
+import { PageHeader } from '@/components/page-header';
 import { requireRole } from '@/lib/auth';
 import { unwrap } from '@/lib/errors';
 import { choicesSchema, idOrNotFound } from '@/lib/validation';
@@ -36,7 +37,9 @@ export default async function QuizPage({ params }: PageProps<'/student/quiz/[id]
 
   return (
     <>
-      <h1>Quiz: {attempt.assignments?.modules?.title}</h1>
+      <PageHeader title={attempt.assignments?.modules?.title}>
+        <p>10 questions. Your picks are saved in this browser until you submit.</p>
+      </PageHeader>
       <QuizForm attemptId={id} questions={questions} />
     </>
   );

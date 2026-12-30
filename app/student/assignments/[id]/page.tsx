@@ -4,10 +4,17 @@ import { startQuiz } from '../../actions';
 import { ActionForm } from '@/components/action-form';
 import { LocalTime } from '@/components/local-time';
 import { Markdown } from '@/components/markdown';
+import { PageHeader } from '@/components/page-header';
 import { StatusBadge } from '@/components/status-badge';
 import { requireRole } from '@/lib/auth';
 import { unwrap } from '@/lib/errors';
 import { idOrNotFound } from '@/lib/validation';
+
+const RESOURCE_TYPES: Record<string, string> = {
+  youtube: 'YouTube',
+  khan: 'Khan Academy',
+  link: 'Website',
+};
 
 export default async function AssignmentPage({ params }: PageProps<'/student/assignments/[id]'>)
 {
@@ -22,50 +29,54 @@ export default async function AssignmentPage({ params }: PageProps<'/student/ass
     notFound();
   }
   const resources = unwrap(await supabase.from('resources')
-    .select('id, title, url')
+    .select('id, type, title, url')
     .eq('module_id', assignment.module_id)
     .order('position').order('title'));
   const showLesson = assignment.kind === 'module';
 
   return (
     <>
-      <p><Link href="/student">My modules</Link></p>
-      <div className="row">
-        <h1>{assignment.modules?.title}</h1>
-        <StatusBadge assignment={assignment} />
-      </div>
-      <p className="muted">Due <LocalTime iso={assignment.due_at} /></p>
+      <PageHeader title={assignment.modules?.title} back={{ href: '/student', label: 'My modules' }}>
+        <p className="meta">
+          <StatusBadge assignment={assignment} />
+          <span>Due <LocalTime iso={assignment.due_at} /></span>
+        </p>
+      </PageHeader>
 
-      {showLesson && (
-        <div className="lesson"><Markdown text={assignment.modules?.body ?? ''} /></div>
-      )}
-      {showLesson && resources.length > 0 && (
-        <section>
-          <h2>Resources</h2>
-          <ul>
-            {resources.map((resource) => (
-              <li key={resource.id}>
-                <a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.title}</a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section>
-        <h2>Quiz</h2>
-        {assignment.status === 'completed' && assignment.attempts
-          ? <Link className="button" href={`/student/results/${assignment.attempts.id}`}>See results</Link>
-          : (
-            <>
-              <p>10 questions. You will see the answers after you submit.</p>
-              <ActionForm
-                action={startQuiz.bind(null, id)}
-                submitLabel={assignment.attempts ? 'Continue quiz' : 'Start quiz'}
-              />
-            </>
+      <div className={showLesson ? 'split' : undefined}>
+        {showLesson && (
+          <article className="card lesson"><Markdown text={assignment.modules?.body ?? ''} /></article>
+        )}
+        <div className="side">
+          {showLesson && resources.length > 0 && (
+            <div className="card">
+              <h2>Resources</h2>
+              <ul className="list resources">
+                {resources.map((resource) => (
+                  <li key={resource.id}>
+                    <a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.title}</a>
+                    <span className="muted">{RESOURCE_TYPES[resource.type]} · Opens in a new tab</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
-      </section>
+          <div className="card quiz-card">
+            <h2>Quiz</h2>
+            {assignment.status === 'completed' && assignment.attempts
+              ? <Link className="button" href={`/student/results/${assignment.attempts.id}`}>See results</Link>
+              : (
+                <>
+                  <p>10 questions. You will see the answers after you submit.</p>
+                  <ActionForm
+                    action={startQuiz.bind(null, id)}
+                    submitLabel={assignment.attempts ? 'Continue quiz' : 'Start quiz'}
+                  />
+                </>
+              )}
+          </div>
+        </div>
+      </div>
     </>
   );
 }

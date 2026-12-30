@@ -45,9 +45,23 @@ export function QuizForm({ attemptId, questions }: Props)
   }
 
   return (
-    <form onSubmit={handleSubmit} method="post">
+    <form onSubmit={handleSubmit} method="post" className="quiz">
+      <nav className="progress" aria-label="Questions">
+        <strong>{questions.length - unanswered} of {questions.length} answered</strong>
+        <span className="jump">
+          {questions.map((question, index) => (
+            <a
+              key={question.id} href={`#question-${index + 1}`}
+              className={picks[question.id] ? 'filled' : undefined}
+              aria-label={`Question ${index + 1}, ${picks[question.id] ? 'answered' : 'not answered'}`}
+            >
+              {index + 1}
+            </a>
+          ))}
+        </span>
+      </nav>
       {questions.map((question, index) => (
-        <fieldset key={question.id} className="card question">
+        <fieldset key={question.id} id={`question-${index + 1}`} className="card question">
           <legend>Question {index + 1}</legend>
           {question.prompt}
           {LETTERS.map((letter, choice) => (
@@ -57,19 +71,21 @@ export function QuizForm({ attemptId, questions }: Props)
                 checked={picks[question.id] === letter}
                 onChange={() => pick(question.id, letter)}
               />
-              <strong>{letter}</strong>
+              <span className="letter">{letter}</span>
               <span>{question.choices[choice]}</span>
             </label>
           ))}
         </fieldset>
       ))}
       {error && <p role="alert" className="error">{error}</p>}
-      <p>
-        {unanswered === 0
-          ? 'You answered every question.'
-          : `Unanswered questions: ${unanswered}. They will be marked incorrect.`}
-      </p>
-      <button type="submit" className="primary" disabled={pending}>{pending ? 'Submitting…' : 'Submit quiz'}</button>
+      <div className="card finish">
+        <p>
+          {unanswered === 0
+            ? 'You answered every question.'
+            : `Unanswered questions: ${unanswered}. They will be marked incorrect.`}
+        </p>
+        <button type="submit" className="primary" disabled={pending}>{pending ? 'Submitting…' : 'Submit quiz'}</button>
+      </div>
     </form>
   );
 }

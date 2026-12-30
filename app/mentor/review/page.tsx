@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import { ScoreBubbles } from '@/components/bubbles';
 import { LocalTime } from '@/components/local-time';
+import { PageHeader } from '@/components/page-header';
 import { requireRole } from '@/lib/auth';
 import { unwrap } from '@/lib/errors';
 import { describeRecommendation, reviewSchema, suggestedKind, worstFirst } from '@/lib/review';
@@ -23,8 +25,10 @@ export default async function NeedsAttentionPage()
 
   return (
     <>
-      <h1>Needs attention</h1>
-      {reviews.length === 0 && <p>Nothing needs attention right now.</p>}
+      <PageHeader title="Needs attention">
+        <p>{reviews.length === 1 ? '1 module' : `${reviews.length} modules`}, most serious first</p>
+      </PageHeader>
+      {reviews.length === 0 && <p className="empty">Nothing needs attention right now.</p>}
       <ol className="list">
         {reviews.map((review) =>
         {
@@ -36,23 +40,26 @@ export default async function NeedsAttentionPage()
             kind: suggestedKind(review.recommendation),
           });
           return (
-            <li key={`${review.student_id}/${review.module_id}`} className="card">
-              <div className="row">
-                <h2>
-                  <Link href={`/mentor/review/${review.student_id}/${review.module_id}`}>
-                    {modules.get(review.module_id)}
-                  </Link>
-                </h2>
-                <span className="badge late">{describeRecommendation(review.recommendation)}</span>
+            <li key={`${review.student_id}/${review.module_id}`} className="card review">
+              <p className="big-score">{review.score_pct}%</p>
+              <div>
+                <div className="row">
+                  <h2>
+                    <Link href={`/mentor/review/${review.student_id}/${review.module_id}`}>
+                      {modules.get(review.module_id)}
+                    </Link>
+                  </h2>
+                  <span className="badge late">{describeRecommendation(review.recommendation)}</span>
+                </div>
+                <p>
+                  {students.get(review.student_id)} · {review.attempt_count} {review.attempt_count === 1 ? 'attempt' : 'attempts'}
+                </p>
+                <p><ScoreBubbles score={review.score_pct} /></p>
+                <p>Weak skills: {review.weak_skills.length > 0 ? review.weak_skills.join(', ') : 'none'}</p>
+                {retake
+                  ? <p><strong>Retake assigned</strong> · Due <LocalTime iso={retake.due_at} /></p>
+                  : <p><Link className="button" href={`/mentor/assign?${query}`}>Assign</Link></p>}
               </div>
-              <p>
-                {students.get(review.student_id)} · {review.score_pct}%
-                {' '}· {review.attempt_count} {review.attempt_count === 1 ? 'attempt' : 'attempts'}
-              </p>
-              <p>Weak skills: {review.weak_skills.length > 0 ? review.weak_skills.join(', ') : 'none'}</p>
-              {retake
-                ? <p><strong>Retake assigned</strong> · Due <LocalTime iso={retake.due_at} /></p>
-                : <p><Link className="button" href={`/mentor/assign?${query}`}>Assign</Link></p>}
             </li>
           );
         })}

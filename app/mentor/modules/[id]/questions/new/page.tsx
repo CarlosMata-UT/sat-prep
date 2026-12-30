@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { QuestionForm } from '../question-form';
+import { PageHeader } from '@/components/page-header';
 import { idOrNotFound } from '@/lib/validation';
 
 export default async function NewQuestionPage({ params }: PageProps<'/mentor/modules/[id]/questions/new'>)
@@ -7,9 +7,8 @@ export default async function NewQuestionPage({ params }: PageProps<'/mentor/mod
   const moduleId = idOrNotFound((await params).id);
   return (
     <>
-      <p><Link href={`/mentor/modules/${moduleId}`}>Back to module</Link></p>
-      <h1>New question</h1>
-      <QuestionForm moduleId={moduleId} />
+      <PageHeader title="New question" back={{ href: `/mentor/modules/${moduleId}`, label: 'Module' }} />
+      <div className="card"><QuestionForm moduleId={moduleId} /></div>
     </>
   );
 }

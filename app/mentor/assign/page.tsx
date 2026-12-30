@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { createAssignment } from '../actions';
 import { ScheduleFields } from '../schedule-fields';
 import { ActionForm } from '@/components/action-form';
+import { PageHeader } from '@/components/page-header';
 import { requireRole } from '@/lib/auth';
 import { unwrap } from '@/lib/errors';
 
@@ -28,8 +29,8 @@ export default async function AssignPage({ searchParams }: PageProps<'/mentor/as
   {
     return (
       <>
-        <h1>Assign a module</h1>
-        <p>{students.length === 0 ? 'No student is linked to you yet.' : 'Publish a module first.'}</p>
+        <PageHeader title="Assign a module" />
+        <p className="empty">{students.length === 0 ? 'No student is linked to you yet.' : 'Publish a module first.'}</p>
       </>
     );
   }
@@ -38,30 +39,32 @@ export default async function AssignPage({ searchParams }: PageProps<'/mentor/as
   {
     return (
       <>
-        <h1>Assign a module</h1>
-        <p>This module is a draft. <Link href={`/mentor/modules/${prefill.module}`}>Publish it</Link> before you assign it.</p>
+        <PageHeader title="Assign a module" />
+        <p className="empty">This module is a draft. <Link href={`/mentor/modules/${prefill.module}`}>Publish it</Link> before you assign it.</p>
       </>
     );
   }
 
   return (
     <>
-      <h1>Assign a module</h1>
-      <ActionForm action={createAssignment} submitLabel="Assign">
-        <label>
-          Student
-          <select name="studentId" defaultValue={prefill.student}>
-            {students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}
-          </select>
-        </label>
-        <label>
-          Module
-          <select name="moduleId" defaultValue={prefill.module}>
-            {modules.map((module) => <option key={module.id} value={module.id}>{module.title}</option>)}
-          </select>
-        </label>
-        <ScheduleFields kind={prefill.kind} releaseAt={new Date().toISOString()} />
-      </ActionForm>
+      <PageHeader title="Assign a module" />
+      <div className="card form-card">
+        <ActionForm action={createAssignment} submitLabel="Assign">
+          <label>
+            Student
+            <select name="studentId" defaultValue={prefill.student}>
+              {students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}
+            </select>
+          </label>
+          <label>
+            Module
+            <select name="moduleId" defaultValue={prefill.module}>
+              {modules.map((module) => <option key={module.id} value={module.id}>{module.title}</option>)}
+            </select>
+          </label>
+          <ScheduleFields kind={prefill.kind} releaseAt={new Date().toISOString()} />
+        </ActionForm>
+      </div>
     </>
   );
 }

@@ -1,5 +1,6 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Bubbles } from '@/components/bubbles';
+import { PageHeader } from '@/components/page-header';
 import { ReviewedQuestion } from '@/components/reviewed-question';
 import { requireRole } from '@/lib/auth';
 import { unwrap } from '@/lib/errors';
@@ -22,10 +23,19 @@ export default async function ResultsPage({ params }: PageProps<'/student/result
 
   return (
     <>
-      <p><Link href="/student">My modules</Link></p>
-      <h1>Results: {attempt.assignments?.modules?.title}</h1>
-      <p className="score">{attempt.score_pct}%</p>
-      <p>{correct} of {rows.length} correct</p>
+      <PageHeader
+        title={attempt.assignments?.modules?.title}
+        back={{ href: '/student', label: 'My modules' }}
+        aside={(
+          <div className="score">
+            <strong>{attempt.score_pct}%</strong>
+            <span>{correct} of {rows.length} correct</span>
+            <Bubbles marks={rows.map((row) => (row.is_correct ? 'right' : 'wrong'))} />
+          </div>
+        )}
+      >
+        <p>Quiz results</p>
+      </PageHeader>
       <ol className="list">
         {rows.map((row) => (
           <ReviewedQuestion

@@ -18,8 +18,10 @@ export function ScheduleFields({ kind = 'module', releaseAt, dueAt }: Props)
           <option value="quiz_only">Quiz only</option>
         </select>
       </label>
-      <DateTimeField label="Release" name="releaseAt" defaultIso={releaseAt} />
-      <DateTimeField label="Due" name="dueAt" defaultIso={dueAt} />
+      <div className="pair">
+        <DateTimeField label="Release" name="releaseAt" defaultIso={releaseAt} />
+        <DateTimeField label="Due" name="dueAt" defaultIso={dueAt} />
+      </div>
     </>
   );
 }

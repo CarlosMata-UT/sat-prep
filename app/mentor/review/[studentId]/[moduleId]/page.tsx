@@ -1,6 +1,7 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Bubbles } from '@/components/bubbles';
 import { LocalTime } from '@/components/local-time';
+import { PageHeader } from '@/components/page-header';
 import { ReviewedQuestion } from '@/components/reviewed-question';
 import { describeKind } from '@/lib/assignments';
 import { requireRole } from '@/lib/auth';
@@ -39,18 +40,20 @@ export default async function ModuleDetailPage({ params }: PageProps<'/mentor/re
 
   return (
     <>
-      <p><Link href="/mentor/review">Needs attention</Link></p>
-      <h1>{moduleResult.data.title}</h1>
-      <p>{studentResult.data.name}</p>
-      {attempts.length === 0 && <p>No finished quizzes yet.</p>}
+      <PageHeader title={moduleResult.data.title} back={{ href: '/mentor/review', label: 'Needs attention' }}>
+        <p>{studentResult.data.name}&apos;s attempts</p>
+      </PageHeader>
+      {attempts.length === 0 && <p className="empty">No finished quizzes yet.</p>}
       {attempts.map((attempt, index) =>
       {
-        const missed = attempt.attempt_questions
-          .filter((row) => !row.responses?.is_correct)
-          .sort((a, b) => a.position - b.position);
+        const answered = [...attempt.attempt_questions].sort((a, b) => a.position - b.position);
+        const missed = answered.filter((row) => !row.responses?.is_correct);
         return (
           <section key={attempt.id}>
-            <h2>Attempt {attempts.length - index}: {attempt.score_pct}%</h2>
+            <div className="row">
+              <h2>Attempt {attempts.length - index}: {attempt.score_pct}%</h2>
+              <Bubbles marks={answered.map((row) => (row.responses?.is_correct ? 'right' : 'wrong'))} />
+            </div>
             <p className="muted">
               {describeKind(attempt.assignments.kind)} · Submitted <LocalTime iso={attempt.submitted_at!} />
             </p>
