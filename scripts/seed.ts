@@ -2,8 +2,7 @@
 // Safe to run again: it never changes a module that already exists.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../lib/supabase/database.types.ts';
-import { grammarModule } from './seed-data/grammar.ts';
-import { linearModule } from './seed-data/linear.ts';
+import { seedModules } from './seed-data/index.ts';
 import { skills } from './seed-data/skills.ts';
 import type { SeedModule } from './seed-data/types.ts';
 
@@ -151,6 +150,8 @@ const client: Client = createClient<Database>(
 
 await seedPeople(client);
 const skillIds = await seedSkills(client);
-await seedModule(client, linearModule, skillIds);
-await seedModule(client, grammarModule, skillIds);
+for (const content of seedModules)
+{
+  await seedModule(client, content, skillIds);
+}
 console.log('Done.');

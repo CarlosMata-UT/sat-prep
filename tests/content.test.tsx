@@ -4,8 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { Markdown } from '@/components/markdown';
 import { describeStatus } from '@/lib/assignments';
 import { answersSchema, moduleSchema, questionSchema, resourceSchema, scheduleSchema } from '@/lib/validation';
-import { grammarModule } from '@/scripts/seed-data/grammar';
-import { linearModule } from '@/scripts/seed-data/linear';
+import { seedModules } from '@/scripts/seed-data/index';
 import { skills } from '@/scripts/seed-data/skills';
 
 const ID = '3f0e8d5c-6a1b-4c2d-9e8f-0a1b2c3d4e5f';
@@ -94,7 +93,14 @@ it('describes assignment status', () =>
   expect(label('completed', '2026-06-07T00:00:00Z', '2026-06-08T00:00:00Z')).toBe('Completed late');
 });
 
-describe.each([linearModule, grammarModule])('seed module "$title"', (module) =>
+it('covers every SAT skill in the seed modules', () =>
+{
+  const known = Object.values(skills).flatMap((domains) => Object.values(domains).flat());
+  const used = new Set(seedModules.flatMap((module) => module.questions.map((question) => question.skill)));
+  expect(known.filter((skill) => !used.has(skill))).toEqual([]);
+});
+
+describe.each(seedModules)('seed module "$title"', (module) =>
 {
   const known = Object.values(skills).flatMap((domains) => Object.values(domains).flat());
 
@@ -106,6 +112,15 @@ describe.each([linearModule, grammarModule])('seed module "$title"', (module) =>
     {
       expect(known).toContain(question.skill);
       expect(new Set(question.choices).size).toBe(4);
+    }
+  });
+
+  it('covers at least 3 skills and uses each answer letter 5 times', () =>
+  {
+    expect(new Set(module.questions.map((question) => question.skill)).size).toBeGreaterThanOrEqual(3);
+    for (const letter of ['A', 'B', 'C', 'D'])
+    {
+      expect(module.questions.filter((question) => question.answer === letter)).toHaveLength(5);
     }
   });
 
