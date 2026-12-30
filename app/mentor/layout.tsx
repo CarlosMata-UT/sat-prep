@@ -4,6 +4,7 @@ import { requireRole } from '@/lib/auth';
 
 const LINKS = [
   { href: '/mentor', label: 'Timeline' },
+  { href: '/mentor/review', label: 'Needs attention' },
   { href: '/mentor/modules', label: 'Modules' },
   { href: '/mentor/assign', label: 'Assign' },
 ];

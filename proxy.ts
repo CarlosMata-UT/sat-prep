@@ -2,7 +2,8 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
 // Refreshes the session and sends signed-out visitors to the login page.
-// Roles are checked by each page and action, and by RLS.
+// Roles are checked by each page and action, and by RLS. Scheduled jobs under
+// /api/cron have no session: they check their own secret.
 export async function proxy(request: NextRequest)
 {
   let response = NextResponse.next({ request });
@@ -42,5 +43,5 @@ export async function proxy(request: NextRequest)
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|api/cron/).*)'],
 };

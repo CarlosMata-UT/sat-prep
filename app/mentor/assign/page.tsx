@@ -1,11 +1,21 @@
+import Link from 'next/link';
+import { z } from 'zod';
 import { createAssignment } from '../actions';
 import { ScheduleFields } from '../schedule-fields';
 import { ActionForm } from '@/components/action-form';
 import { requireRole } from '@/lib/auth';
 import { unwrap } from '@/lib/errors';
 
-export default async function AssignPage()
+// The Assign button on "Needs attention" fills in the form through the URL.
+const prefillSchema = z.object({
+  student: z.uuid().optional().catch(undefined),
+  module: z.uuid().optional().catch(undefined),
+  kind: z.enum(['module', 'quiz_only']).optional().catch(undefined),
+});
+
+export default async function AssignPage({ searchParams }: PageProps<'/mentor/assign'>)
 {
+  const prefill = prefillSchema.parse(await searchParams);
   const { supabase } = await requireRole('mentor');
   const [studentResult, moduleResult] = await Promise.all([
     supabase.from('profiles').select('id, name').eq('role', 'student').order('name'),
@@ -24,23 +34,33 @@ export default async function AssignPage()
     );
   }
 
+  if (prefill.module && !modules.some((module) => module.id === prefill.module))
+  {
+    return (
+      <>
+        <h1>Assign a module</h1>
+        <p>This module is a draft. <Link href={`/mentor/modules/${prefill.module}`}>Publish it</Link> before you assign it.</p>
+      </>
+    );
+  }
+
   return (
     <>
       <h1>Assign a module</h1>
       <ActionForm action={createAssignment} submitLabel="Assign">
         <label>
           Student
-          <select name="studentId">
+          <select name="studentId" defaultValue={prefill.student}>
             {students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}
           </select>
         </label>
         <label>
           Module
-          <select name="moduleId">
+          <select name="moduleId" defaultValue={prefill.module}>
             {modules.map((module) => <option key={module.id} value={module.id}>{module.title}</option>)}
           </select>
         </label>
-        <ScheduleFields releaseAt={new Date().toISOString()} />
+        <ScheduleFields kind={prefill.kind} releaseAt={new Date().toISOString()} />
       </ActionForm>
     </>
   );

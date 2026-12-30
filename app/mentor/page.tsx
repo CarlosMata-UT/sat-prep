@@ -9,7 +9,7 @@ export default async function TimelinePage()
 {
   const { supabase } = await requireRole('mentor');
   const assignments = unwrap(await supabase.from('assignments')
-    .select('id, kind, status, release_at, due_at, completed_at, modules(title)')
+    .select('id, kind, status, release_at, due_at, completed_at, student_id, module_id, modules(title)')
     .order('release_at')
     .order('created_at'));
 
@@ -30,6 +30,9 @@ export default async function TimelinePage()
           </div>
           <p>{describeKind(assignment.kind)} · Due <LocalTime iso={assignment.due_at} /></p>
           {assignment.completed_at && <p>Completed <LocalTime iso={assignment.completed_at} /></p>}
+          {assignment.status === 'completed' && (
+            <Link href={`/mentor/review/${assignment.student_id}/${assignment.module_id}`}>See attempts</Link>
+          )}
           {assignment.status === 'assigned' && (
             <Link href={`/mentor/assignments/${assignment.id}`}>Change or delete</Link>
           )}

@@ -127,3 +127,9 @@ The app only recommends. I decide what gets assigned.
 - Math is shown in proper notation, using KaTeX.
 - Her selected answers are kept in her browser until she submits the quiz.
 - The mentor can change or delete an assignment until the quiz is started.
+- All submitted quizzes on a module count as attempts, including quiz-only retakes.
+- The mentor gets an email for every finished quiz, also when she passes. A delay of
+  15 to 30 minutes is fine.
+- An email is tried once and then retried up to 5 times, so 6 tries in total.
+- A module stays on "Needs attention" after a retake is assigned. It then shows
+  "Retake assigned" and the due date in place of the Assign button.

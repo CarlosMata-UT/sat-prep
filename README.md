@@ -66,6 +66,25 @@ it afterwards. They refuse to run against a hosted project.
    settings. The setting in `supabase/config.jsonc` only covers your own computer.
 3. Add the two users in the dashboard, point `.env.local` at the hosted project, and
    run `npm run seed`.
-4. Import the repository in Vercel. Set only `NEXT_PUBLIC_SUPABASE_URL` and
-   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` there. In Phase 1 the app does not need the
-   secret key, so keep it out of Vercel.
+4. Import the repository in Vercel. Set every variable from `.env.example` there except
+   the four account names and emails. See [Emails](#emails) for the last three.
+
+## Emails
+
+You get an email after every finished quiz, passed or not. It goes to the address you
+sign in with. `vercel.json` runs the worker every 15 minutes on the production site.
+
+- `CRON_SECRET`: a long random value. Vercel sends it with each scheduled run, and the
+  worker refuses requests without it.
+- `RESEND_API_KEY`: from [Resend](https://resend.com).
+- `EMAIL_FROM`: the sender. `onboarding@resend.dev` only delivers to the address of your
+  own Resend account. To send to any other address, verify a domain in Resend.
+
+A failed email is retried up to 5 times, once per run. After that its row in
+`notification_outbox` has the status `failed` and the last error.
+
+There is no schedule on your own computer. Run the worker by hand while the app runs:
+
+```bash
+curl -H "Authorization: Bearer YOUR_CRON_SECRET" http://127.0.0.1:3000/api/cron/send-emails
+```

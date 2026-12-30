@@ -191,14 +191,14 @@ isOneToOne: false
                   ]
                 },"notification_outbox": {
                   Row: {
-                    "assignment_id": string,"created_at": string,"event_type": string,"id": string,"last_error": string | null,"status": string,"tries": number
+                    "assignment_id": string,"claimed_at": string | null,"created_at": string,"event_type": string,"id": string,"last_error": string | null,"status": string,"tries": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "assignment_id": string,"created_at"?: string,"event_type": string,"id"?: string,"last_error"?: string | null,"status"?: string,"tries"?: number
+                    "assignment_id": string,"claimed_at"?: string | null,"created_at"?: string,"event_type": string,"id"?: string,"last_error"?: string | null,"status"?: string,"tries"?: number
                   }
                   Update: {
-                    "assignment_id"?: string,"created_at"?: string,"event_type"?: string,"id"?: string,"last_error"?: string | null,"status"?: string,"tries"?: number
+                    "assignment_id"?: string,"claimed_at"?: string | null,"created_at"?: string,"event_type"?: string,"id"?: string,"last_error"?: string | null,"status"?: string,"tries"?: number
                   }
                   Relationships: [
                     {
@@ -306,10 +306,26 @@ isOneToOne: true
                 }
           }
           Views: {
-            [_ in never]: never
+            "module_review": {
+                  Row: {
+                    "attempt_count": number | null,"attempt_id": string,"module_id": string,"recommendation": string | null,"score_pct": number | null,"student_id": string,"submitted_at": string | null,"weak_skills": (string)[]
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
-            "get_quiz_results":
+            "claim_notification":
+{ Args: { "p_id": string }; Returns: {
+              "module_title": string,"recipient": string,"recommendation": string,"score_pct": number,"student_name": string,"tries": number,"weak_skills": (string)[]
+            }[]
+                           },
+"finish_notification":
+{ Args: { "p_error"?: string,"p_id": string,"p_tries": number }; Returns: undefined
+                           },
+"get_quiz_results":
 { Args: { "p_attempt_id": string }; Returns: {
               "answer": string,"choices": Json,"correct_answer": string,"explanation": string,"is_correct": boolean,"prompt": string,"question_id": string,"question_position": number,"skill": string
             }[]
