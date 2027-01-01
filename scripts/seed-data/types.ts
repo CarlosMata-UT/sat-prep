@@ -19,6 +19,10 @@ export interface SeedResource
 export interface SeedModule
 {
   title: string;
+  // The title an earlier version of the seed script used, so it can rename the module.
+  formerTitle?: string;
+  // SHA-256 of the lesson it saved then. The seed script replaces only an unedited lesson.
+  formerBodyHash?: string;
   body: string;
   resources: SeedResource[];
   questions: SeedQuestion[];

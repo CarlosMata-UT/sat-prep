@@ -7,10 +7,29 @@ const SYS = 'Systems of two linear equations in two variables';
 const md = String.raw;
 
 export const linearModule: SeedModule = {
-  title: 'Linear equations and functions',
+  title: '1.6 Review: Linear equations and functions',
+  formerTitle: 'Linear equations and functions',
+  formerBodyHash: '9e4bf7483ef3d2465d324af5dad2367bc54be60dc7110c5282be5b1940683173',
   body: md`## What you will learn
 
-Linear relationships change at a **constant rate**. This module covers four skills built on that idea.
+This review mixes the skills from lessons 1.1 to 1.4. On the real test, nobody tells you which skill a question needs. So the goal here is to **recognize** the type of question first and then use the right method.
+
+By the end of this review you will be able to:
+
+- decide quickly which linear skill a question is testing
+- move between equations, graphs, tables and stories
+- avoid the trap answers that appear most often
+
+### The one idea behind everything
+
+Linear relationships change at a **constant rate**. Each time $x$ goes up by 1, $y$ changes by the same amount. That amount is the slope. Every skill in this review is a different way to use that idea.
+
+### Which skill is it?
+
+- **One letter, one equation:** solve it, or count its solutions.
+- **"$f(x)$", a table or a story with a rate:** linear function.
+- **"Line", "slope", "parallel" or "intercept":** graph of a line.
+- **Two equations, or two unknown amounts:** system.
 
 ### 1. Equations in one variable
 
@@ -21,6 +40,14 @@ When the variable disappears, look at what is left:
 - A true statement, such as $8 = 8$, means **infinitely many solutions**.
 - A false statement, such as $9 = 2$, means **no solution**.
 
+### Worked example 1
+
+*For what value of $a$ does $2(3x - 4) = ax + 5$ have no solution?*
+
+1. Distribute: $6x - 8 = ax + 5$.
+2. No solution means that the $x$-terms match but the numbers don't.
+3. So $a = 6$. The numbers are $-8$ and 5, which are different, so there really is no solution.
+
 ### 2. Linear functions
 
 A linear function has the form $f(x) = mx + b$.
@@ -28,20 +55,66 @@ A linear function has the form $f(x) = mx + b$.
 - $m$ is the **slope**, or rate of change: $m = \frac{y_2 - y_1}{x_2 - x_1}$
 - $b$ is the **starting value**, the output when $x = 0$
 
+### Worked example 2
+
+*A tank holds 90 liters after 4 minutes of draining and 66 liters after 10 minutes. It drains at a constant rate. How much did it hold at the start?*
+
+1. The points are $(4, 90)$ and $(10, 66)$.
+2. Slope: $\frac{66 - 90}{10 - 4} = \frac{-24}{6} = -4$ liters per minute.
+3. Starting value: $90 = -4(4) + b$, so $b = 106$ liters.
+
+The slope is negative because the amount goes down.
+
 ### 3. Equations in two variables
 
 To read the slope from $4x - 2y = 10$, solve for $y$: $y = 2x - 5$, so the slope is 2.
 
 - **Parallel** lines have equal slopes.
 - **Perpendicular** lines have slopes that multiply to $-1$.
+- For the **$x$-intercept**, put in $y = 0$. For the **$y$-intercept**, put in $x = 0$.
+
+### Worked example 3
+
+*Line $k$ is perpendicular to $y = \frac{2}{3}x + 1$ and passes through $(4, 2)$. What is its $y$-intercept?*
+
+1. Flip the slope and change its sign: $-\frac{3}{2}$.
+2. Put in the point: $2 = -\frac{3}{2}(4) + b$, so $2 = -6 + b$.
+3. $b = 8$, so the line crosses the $y$-axis at $(0, 8)$.
 
 ### 4. Systems of two equations
 
-**Substitute** when one variable is already alone. **Eliminate** when adding or subtracting the equations cancels a variable. A system has infinitely many solutions when both equations describe the same line.
+**Substitute** when one variable is already alone. **Eliminate** when adding or subtracting the equations cancels a variable. A system has infinitely many solutions when both equations describe the same line, and none when the lines are parallel.
+
+### Worked example 4
+
+*A theater sold 150 tickets for \$1,320. Adult tickets cost \$10 and child tickets cost \$6. How many child tickets were sold?*
+
+1. Tickets: $a + c = 150$.
+2. Money: $10a + 6c = 1{,}320$.
+3. From the first equation, $a = 150 - c$.
+4. Substitute: $1{,}500 - 10c + 6c = 1{,}320$, so $4c = 180$ and $c = 45$.
+
+Check: 105 adults pay \$1,050 and 45 children pay \$270, which makes \$1,320.
 
 ### Before you choose an answer
 
-Read what the question asks for. If it asks for $6x - 4$, the value of $x$ is a trap answer.
+1. Read the last line of the question again. If it asks for $6x - 4$, the value of $x$ is a trap answer.
+2. Put your answer back into the equation or the story.
+3. Check the sign. Many wrong choices are right except for a minus sign.
+
+### Try it yourself
+
+1. Solve $5(x - 2) = 3x + 8$.
+2. What is the slope of a line parallel to $6x + 3y = 12$?
+3. If $x + y = 10$ and $x - y = 4$, what is $x$?
+
+**Answers**
+
+1. $5x - 10 = 3x + 8$, so $2x = 18$ and $x = 9$.
+2. $y = -2x + 4$, so the slope is $-2$.
+3. Add the equations: $2x = 14$, so $x = 7$.
+
+If one of these felt slow, go back to its lesson before you take the quiz.
 `,
   resources: [
     { type: 'khan', title: 'Khan Academy: Digital SAT Math', url: 'https://www.khanacademy.org/test-prep/v2-sat-math' },

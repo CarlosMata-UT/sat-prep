@@ -9,7 +9,8 @@ const SKILL_3 = 'Transitions';
 const SKILL_4 = 'Rhetorical Synthesis';
 
 export const writingModule: SeedModule = {
-  title: 'Grammar in depth and using notes',
+  title: '8.6 Review: Grammar in depth and using notes',
+  formerTitle: 'Grammar in depth and using notes',
   body: md`## What you will learn
 
 This module goes deeper than "Grammar and transitions". It covers every grammar rule the test uses often, plus the questions that give you a list of notes.

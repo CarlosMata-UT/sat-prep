@@ -60,7 +60,7 @@ main.narrow
   padding: 1.5rem;
 }
 
-h1, h2, h3
+h1, h2, h3, h4
 {
   margin: 0;
   font-weight: 600;
@@ -325,7 +325,8 @@ code
   border-top: 1px solid var(--line);
 }
 
-.entry h3
+.entry h3,
+.entry h4
 {
   font-size: 1.25rem;
 }
@@ -584,6 +585,13 @@ main.login > *
 .columns .entry
 {
   grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.unit
+{
+  margin: 2rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 1rem;
 }
 
 .columns .entry .badge

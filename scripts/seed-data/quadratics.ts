@@ -8,7 +8,8 @@ const SKILL_2 = 'Nonlinear equations in one variable and systems of equations in
 const SKILL_3 = 'Nonlinear functions';
 
 export const quadraticsModule: SeedModule = {
-  title: 'Quadratics, exponentials and functions',
+  title: '2.8 Review: Quadratics, exponentials and functions',
+  formerTitle: 'Quadratics, exponentials and functions',
   body: md`## What you will learn
 
 Advanced Math makes up about a third of the Math section. Most of it comes down to three ideas: rewriting expressions, solving equations that are not linear, and reading curved graphs.

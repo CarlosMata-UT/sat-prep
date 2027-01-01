@@ -9,7 +9,8 @@ const SKILL_3 = 'Inference from sample statistics and margin of error';
 const SKILL_4 = 'Evaluating statistical claims: observational studies and experiments';
 
 export const statisticsModule: SeedModule = {
-  title: 'Statistics and probability',
+  title: '3.9 Review: Statistics and probability',
+  formerTitle: 'Statistics and probability',
   body: md`## What you will learn
 
 These questions use little calculation and a lot of careful reading. You will practice describing data, finding probabilities from tables, and deciding what a survey or an experiment really proves.

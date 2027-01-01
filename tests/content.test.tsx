@@ -115,22 +115,23 @@ describe.each(seedModules)('seed module "$title"', (module) =>
     }
   });
 
-  it('covers at least 3 skills and uses each answer letter 5 times', () =>
+  it('covers one skill in a lesson or at least 3 in a review, and uses each answer letter 5 times', () =>
   {
-    expect(new Set(module.questions.map((question) => question.skill)).size).toBeGreaterThanOrEqual(3);
+    const count = new Set(module.questions.map((question) => question.skill)).size;
+    expect(module.title.includes('Review:') ? count >= 3 : count === 1).toBe(true);
     for (const letter of ['A', 'B', 'C', 'D'])
     {
       expect(module.questions.filter((question) => question.answer === letter)).toHaveLength(5);
     }
   });
 
-  it('renders without math errors', () =>
+  it('renders without math errors or stray bold marks', () =>
   {
     const texts = module.questions.flatMap((question) =>
       [question.prompt, question.explanation, ...question.choices]);
     for (const text of [module.body, ...texts])
     {
-      expect(render(text)).not.toContain('katex-error');
+      expect(render(text)).not.toMatch(/katex-error|\*\*/);
     }
   });
 });

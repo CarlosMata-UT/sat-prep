@@ -133,3 +133,6 @@ The app only recommends. I decide what gets assigned.
 - An email is tried once and then retried up to 5 times, so 6 tries in total.
 - A module stays on "Needs attention" after a retake is assigned. It then shows
   "Retake assigned" and the due date in place of the Assign button.
+- The course has 8 numbered units. Each lesson teaches one skill and has its own pool
+  of 20 questions. Mixed reviews close most units. All lesson and question text is
+  original: Khan Academy is linked as a resource, never copied.

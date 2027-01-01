@@ -1,5 +1,7 @@
 // Sets the two roles, links mentor and student, and loads skills and modules.
-// Safe to run again: it never changes a module that already exists.
+// Safe to run again: it adds missing modules. In modules an older version added, it changes
+// only the title and a lesson nobody has edited, never the questions or results.
+import { createHash } from 'node:crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../lib/supabase/database.types.ts';
 import { seedModules } from './seed-data/index.ts';
@@ -112,6 +114,28 @@ async function fillModule(
   unwrap(await client.from('modules').update({ status: 'published' }).eq('id', moduleId).select());
 }
 
+// Gives a module from an older version of this script its new title. Returns false if there is none.
+async function updateFormerModule(client: Client, content: SeedModule): Promise<boolean>
+{
+  if (!content.formerTitle)
+  {
+    return false;
+  }
+  const [former] = unwrap(await client.from('modules').select('id, body').eq('title', content.formerTitle));
+  if (!former)
+  {
+    return false;
+  }
+  const hash = createHash('sha256').update(former.body).digest('hex');
+  const replaceBody = hash === content.formerBodyHash;
+  unwrap(await client.from('modules')
+    .update({ title: content.title, ...(replaceBody && { body: content.body }) })
+    .eq('id', former.id)
+    .select());
+  console.log(`Renamed "${content.formerTitle}" to "${content.title}"${replaceBody ? ' and updated its lesson' : ''}.`);
+  return true;
+}
+
 async function seedModule(
   client: Client,
   content: SeedModule,
@@ -122,6 +146,10 @@ async function seedModule(
   if (existing.length > 0)
   {
     console.log(`Skipped "${content.title}": it already exists.`);
+    return;
+  }
+  if (await updateFormerModule(client, content))
+  {
     return;
   }
 

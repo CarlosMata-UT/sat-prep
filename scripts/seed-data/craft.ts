@@ -8,7 +8,8 @@ const SKILL_2 = 'Text Structure and Purpose';
 const SKILL_3 = 'Cross-Text Connections';
 
 export const craftModule: SeedModule = {
-  title: 'Vocabulary, structure and paired texts',
+  title: '6.4 Review: Vocabulary, structure and paired texts',
+  formerTitle: 'Vocabulary, structure and paired texts',
   body: md`## What you will learn
 
 These questions ask **how** a text works, not only what it says. You will choose precise words, describe how a passage is built, and compare two authors.

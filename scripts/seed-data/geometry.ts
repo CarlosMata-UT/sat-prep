@@ -9,7 +9,8 @@ const SKILL_3 = 'Right triangles and trigonometry';
 const SKILL_4 = 'Circles';
 
 export const geometryModule: SeedModule = {
-  title: 'Geometry and trigonometry',
+  title: '4.5 Review: Geometry and trigonometry',
+  formerTitle: 'Geometry and trigonometry',
   body: md`## What you will learn
 
 Geometry is about 15% of the Math section. The test gives you a reference sheet with the main formulas, so your job is to recognize which one applies and set it up correctly.

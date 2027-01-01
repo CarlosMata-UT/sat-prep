@@ -8,7 +8,8 @@ const SKILL_2 = 'Command of Evidence';
 const SKILL_3 = 'Inferences';
 
 export const evidenceModule: SeedModule = {
-  title: 'Main ideas, evidence and inferences',
+  title: '5.5 Review: Main ideas, evidence and inferences',
+  formerTitle: 'Main ideas, evidence and inferences',
   body: md`## What you will learn
 
 Every question in this module has the same rule: **the answer must be supported by the text in front of you.** What you already know about the topic does not count, and neither does what seems likely.

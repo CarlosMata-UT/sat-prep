@@ -7,10 +7,27 @@ const GRAMMAR_ASK = 'Which choice completes the text so that it follows the conv
 const TRANSITION_ASK = 'Which choice completes the text with the most logical transition?';
 
 export const grammarModule: SeedModule = {
-  title: 'Grammar and transitions',
+  title: '8.5 Review: Grammar and transitions',
+  formerTitle: 'Grammar and transitions',
+  formerBodyHash: '74c13e03d51118ad9d8c16a0d9d573d3a8d7c626209f64a2cb19bc5c3b447bcc',
   body: `## What you will learn
 
-These questions reward clear rules more than a good ear. This module covers three skills.
+This review mixes the skills from lessons 7.1 and 8.1 to 8.4. Grammar questions reward clear rules more than a good ear. The most useful habit is to look at the **choices** first, because they tell you which rule is being tested.
+
+By the end of this review you will be able to:
+
+- tell from the choices which rule a question is testing
+- join, separate and punctuate sentences correctly
+- match verbs, pronouns and descriptions
+- choose a transition by its meaning
+
+### What are the choices changing?
+
+- **Punctuation changes:** boundaries. Look for complete sentences on both sides.
+- **The verb changes:** find the subject, and then the time.
+- **A pronoun or an apostrophe changes:** find the noun, and ask who owns what.
+- **The whole ending changes** after an opening phrase: modifier. Ask who or what is being described.
+- **Words like *however* and *therefore*:** transition. Name the relationship.
 
 ### 1. Boundaries
 
@@ -25,21 +42,82 @@ A comma alone is not enough. Other rules to know:
 - **Extra information** needs matching punctuation on both sides: two commas or two dashes.
 - Never put a single punctuation mark between a subject and its verb.
 
-### 2. Form, structure, and sense
+### Worked example 1
 
-- Find the real subject, then match the verb. In *the box of pens is heavy*, the subject is *box*.
+*The lighthouse was built in ______ light could be seen from forty miles away.* The choices are *1870, its* / *1870; its* / *1870 its* / *1870: and its*.
+
+1. Before the blank is a complete sentence. After it is another one.
+2. A comma alone is a splice, and nothing at all is a run-on.
+3. The semicolon works: *1870; its*.
+
+### 2. Verbs and agreement
+
+Find the real subject, then match the verb. In *the box of pens is heavy*, the subject is *box*. Every sentence also needs a main verb. Words such as *running* or *to run* cannot do that job alone.
+
+### Worked example 2
+
+*The list of names, along with two old photographs, ______ in the drawer.* (was / were)
+
+1. Cross out *of names* and the part between the commas.
+2. What is left is *The list ______ in the drawer.*
+3. The subject is singular: *was*.
+
+### 3. Pronouns, apostrophes and modifiers
+
 - *Its* and *their* show ownership. *It's* means *it is*.
+- *The dog's bowl* has one dog. *The dogs' bowl* has more than one.
 - An opening phrase must describe the noun right after the comma.
-- Every sentence needs a main verb. Words such as *running* or *to run* cannot do that job alone.
 
-### 3. Transitions
+### Worked example 3
+
+*Painted in only three days, ______* Which ending is right: *the artist sold the mural at once* or *the mural sold at once*?
+
+Ask what was painted in three days. It was the mural and not the artist. So: *the mural sold at once.*
+
+### 4. Transitions
 
 Cover the choices first. Decide how the two sentences are related, then pick the word that matches:
 
 - **Result:** therefore, as a result
 - **Contrast:** however, even so, by contrast
 - **Example:** for example, for instance
+- **Addition:** in addition, moreover
 - **Next step:** next, then, finally
+
+### Worked example 4
+
+*The medicine worked well in the laboratory. ______ it had no effect on patients.*
+
+It worked in one place and failed in another. The ideas pull against each other, so you need a contrast: *However*.
+
+### A harder example: two rules at once
+
+*The engineers' first plan, which used steel cables, ______ too expensive; therefore, they chose rope.* (was / were / being)
+
+1. Remove the description: *The engineers' first plan ______ too expensive*.
+2. The subject is *plan*, not *engineers*, so the verb is singular.
+3. *Being* can't be a main verb. So: *was*.
+
+### Common traps
+
+- **Trusting your ear.** Many wrong choices sound natural in speech.
+- **Adding commas where you would pause.**
+- **Matching the verb to the nearest noun.**
+- **Choosing a transition because it sounds formal.**
+
+### Try it yourself
+
+1. Correct or incorrect? *The store was closed, however, the lights were on.*
+2. *Each of the windows (has / have) a blue frame.*
+3. *The cat licked (its / it's) paw.*
+
+**Answers**
+
+1. Incorrect. *However* can't join two sentences with commas. Use *closed; however,*.
+2. *Has*. *Each* is singular.
+3. *Its*. The paw belongs to the cat.
+
+If one of these surprised you, go back to its lesson before you take the quiz.
 `,
   resources: [
     { type: 'khan', title: 'Khan Academy: Digital SAT Reading and Writing', url: 'https://www.khanacademy.org/test-prep/sat-reading-and-writing' },

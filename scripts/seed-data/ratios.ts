@@ -8,7 +8,8 @@ const SKILL_2 = 'Percentages';
 const SKILL_3 = 'Two-variable data: models and scatterplots';
 
 export const ratiosModule: SeedModule = {
-  title: 'Ratios, percentages and data models',
+  title: '3.8 Review: Ratios, percentages and data models',
+  formerTitle: 'Ratios, percentages and data models',
   body: md`## What you will learn
 
 These questions rarely need hard algebra. They reward careful setup: knowing what each number means, keeping units in order, and answering the exact question asked.

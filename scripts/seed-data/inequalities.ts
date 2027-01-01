@@ -8,7 +8,8 @@ const SKILL_2 = 'Systems of two linear equations in two variables';
 const SKILL_3 = 'Linear functions';
 
 export const inequalitiesModule: SeedModule = {
-  title: 'Inequalities, systems and linear models',
+  title: '1.7 Review: Inequalities, systems and linear models',
+  formerTitle: 'Inequalities, systems and linear models',
   body: md`## What you will learn
 
 Algebra is the largest part of the Math section, at roughly a third of the questions. This module covers inequalities, systems of equations, and linear functions that describe real situations.
