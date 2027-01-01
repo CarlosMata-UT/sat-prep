@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { AnswerSheet } from '@/components/answer-sheet';
 import { ScoreBubbles } from '@/components/bubbles';
 import { LocalTime } from '@/components/local-time';
-import { PageHeader } from '@/components/page-header';
 import { StatusBadge } from '@/components/status-badge';
 import { describeKind } from '@/lib/assignments';
 import { requireRole } from '@/lib/auth';
@@ -18,57 +17,65 @@ export default async function StudentPage()
   const done = assignments.filter((assignment) => assignment.status === 'completed').reverse();
   const [next, ...later] = open;
 
+  function actionLabel(assignment: typeof assignments[number]): string
+  {
+    if (assignment.status === 'in_progress')
+    {
+      return 'Continue quiz';
+    }
+    return assignment.kind === 'quiz_only' ? 'Open quiz' : 'Open lesson';
+  }
+
   function renderItem(assignment: typeof assignments[number])
   {
     const score = assignment.attempts?.score_pct;
     return (
-      <li key={assignment.id} className="card link-card">
-        <div className="row">
+      <li key={assignment.id} className="entry">
+        <div>
           <h3><Link href={`/student/assignments/${assignment.id}`}>{assignment.modules?.title}</Link></h3>
-          <StatusBadge assignment={assignment} />
+          <p className="muted">
+            {describeKind(assignment.kind)} · Due <LocalTime iso={assignment.due_at} />
+          </p>
         </div>
-        <p className="muted">
-          {describeKind(assignment.kind)} · Due <LocalTime iso={assignment.due_at} />
-        </p>
         {typeof score === 'number' && (
           <p className="score-line"><strong>{score}%</strong> <ScoreBubbles score={score} /></p>
         )}
+        <StatusBadge assignment={assignment} />
       </li>
     );
   }
 
   return (
     <>
-      <PageHeader title={`Hi, ${profile.name}`} aside={<AnswerSheet />}>
-        <p>{open.length} to do · {done.length} completed</p>
-      </PageHeader>
-
-      {next
-        ? (
-          <article className="card next">
-            <div>
-              <p className="tag">Up next</p>
-              <h2>{next.modules?.title}</h2>
-              <p>{describeKind(next.kind)} · Due <LocalTime iso={next.due_at} /></p>
-              <StatusBadge assignment={next} />
-            </div>
-            <Link className="button" href={`/student/assignments/${next.id}`}>
-              {next.status === 'in_progress' ? 'Continue' : 'Open'}
-            </Link>
-          </article>
-        )
-        : <p className="empty">You have nothing to do right now.</p>}
+      <div className="spotlight">
+        <div className="spotlight-text">
+          <h1>Hi, {profile.name}</h1>
+          {next
+            ? (
+              <>
+                <h2>{next.modules?.title}</h2>
+                <p>{describeKind(next.kind)} · Due <LocalTime iso={next.due_at} /></p>
+                <p className="spotlight-action">
+                  <Link className="button" href={`/student/assignments/${next.id}`}>{actionLabel(next)}</Link>
+                  <StatusBadge assignment={next} />
+                </p>
+              </>
+            )
+            : <h2>You have nothing to do right now.</h2>}
+        </div>
+        <AnswerSheet />
+      </div>
 
       {later.length > 0 && (
         <section>
           <h2>Also to do</h2>
-          <ul className="list grid">{later.map(renderItem)}</ul>
+          <ul className="list">{later.map(renderItem)}</ul>
         </section>
       )}
       {done.length > 0 && (
         <section>
           <h2>Completed</h2>
-          <ul className="list grid">{done.map(renderItem)}</ul>
+          <ul className="list">{done.map(renderItem)}</ul>
         </section>
       )}
     </>

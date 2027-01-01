@@ -9,7 +9,7 @@ interface Props
   aside?: ReactNode;
 }
 
-// The yellow band at the top of every page.
+// The title at the top of every page.
 export function PageHeader({ title, back, children, aside }: Props)
 {
   return (

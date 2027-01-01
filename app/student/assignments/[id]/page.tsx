@@ -45,23 +45,10 @@ export default async function AssignmentPage({ params }: PageProps<'/student/ass
 
       <div className={showLesson ? 'split' : undefined}>
         {showLesson && (
-          <article className="card lesson"><Markdown text={assignment.modules?.body ?? ''} /></article>
+          <article className="lesson"><Markdown text={assignment.modules?.body ?? ''} /></article>
         )}
         <div className="side">
-          {showLesson && resources.length > 0 && (
-            <div className="card">
-              <h2>Resources</h2>
-              <ul className="list resources">
-                {resources.map((resource) => (
-                  <li key={resource.id}>
-                    <a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.title}</a>
-                    <span className="muted">{RESOURCE_TYPES[resource.type]} · Opens in a new tab</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <div className="card quiz-card">
+          <div className="quiz-card">
             <h2>Quiz</h2>
             {assignment.status === 'completed' && assignment.attempts
               ? <Link className="button" href={`/student/results/${assignment.attempts.id}`}>See results</Link>
@@ -75,6 +62,19 @@ export default async function AssignmentPage({ params }: PageProps<'/student/ass
                 </>
               )}
           </div>
+          {showLesson && resources.length > 0 && (
+            <div className="resources">
+              <h2>Resources</h2>
+              <ul className="list">
+                {resources.map((resource) => (
+                  <li key={resource.id}>
+                    <a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.title}</a>
+                    <span className="muted">{RESOURCE_TYPES[resource.type]} · Opens in a new tab</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </>

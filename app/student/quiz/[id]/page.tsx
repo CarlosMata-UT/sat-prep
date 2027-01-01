@@ -38,7 +38,7 @@ export default async function QuizPage({ params }: PageProps<'/student/quiz/[id]
   return (
     <>
       <PageHeader title={attempt.assignments?.modules?.title}>
-        <p>10 questions. Your picks are saved in this browser until you submit.</p>
+        <p>Your picks are saved in this browser until you submit.</p>
       </PageHeader>
       <QuizForm attemptId={id} questions={questions} />
     </>

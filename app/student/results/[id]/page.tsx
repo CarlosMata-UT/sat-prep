@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { Bubbles } from '@/components/bubbles';
 import { PageHeader } from '@/components/page-header';
+import { QuizSheet } from '@/components/quiz-sheet';
 import { ReviewedQuestion } from '@/components/reviewed-question';
 import { requireRole } from '@/lib/auth';
 import { unwrap } from '@/lib/errors';
@@ -27,25 +27,28 @@ export default async function ResultsPage({ params }: PageProps<'/student/result
         title={attempt.assignments?.modules?.title}
         back={{ href: '/student', label: 'My modules' }}
         aside={(
-          <div className="score">
-            <strong>{attempt.score_pct}%</strong>
-            <span>{correct} of {rows.length} correct</span>
-            <Bubbles marks={rows.map((row) => (row.is_correct ? 'right' : 'wrong'))} />
-          </div>
+          <p className="score"><strong>{attempt.score_pct}%</strong> {correct} of {rows.length} correct</p>
         )}
       >
         <p>Quiz results</p>
       </PageHeader>
-      <ol className="list">
-        {rows.map((row) => (
-          <ReviewedQuestion
-            key={row.question_id}
-            question={{ ...row, position: row.question_position }}
-            answerLabel="Your answer"
-            heading="h2"
-          />
-        ))}
-      </ol>
+      <div className="quiz">
+        <QuizSheet
+          rows={rows.map((row) => ({ picked: row.answer, correct: row.correct_answer }))}
+          summary="Your answers"
+        />
+        <ol className="list quiz-questions">
+          {rows.map((row) => (
+            <ReviewedQuestion
+              key={row.question_id}
+              id={`question-${row.question_position}`}
+              question={{ ...row, position: row.question_position }}
+              answerLabel="Your answer"
+              heading="h2"
+            />
+          ))}
+        </ol>
+      </div>
     </>
   );
 }

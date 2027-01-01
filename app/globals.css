@@ -1,21 +1,23 @@
 :root
 {
   color-scheme: light;
-  --ink: #23211c;
-  --muted: #5d594f;
-  --line: #dbd9d2;
+  --ink: #1d1e26;
+  --muted: #565a68;
+  --line: #dcdfe8;
   --card: #ffffff;
+  --tint: #f2f4f9;
   --band: #ffc93c;
-  --band-deep: #f2b417;
-  --accent: #3247d9;
-  --accent-deep: #2333a6;
-  --active-soft: #e6e9ff;
+  --marker: #fff0bf;
+  --accent: #2c43cf;
+  --accent-deep: #1e2f9c;
+  --active-soft: #e8ecff;
   --good: #11704a;
-  --good-soft: #dcf3e6;
+  --good-soft: #def3e7;
   --late: #b3264a;
   --late-soft: #fde5ea;
-  --pink: #f58aa0;
-  --radius: 0.875rem;
+  --print: #e0708a;
+  --print-soft: #fff1f4;
+  --radius: 0.75rem;
 }
 
 *
@@ -25,27 +27,22 @@
 
 html
 {
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 1.5rem;
 }
 
-/* Graph paper. */
 body
 {
   margin: 0;
-  background:
-    linear-gradient(#eef0f8 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
-    linear-gradient(90deg, #eef0f8 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
-    #fcfcff;
+  background: #ffffff;
   color: var(--ink);
-  font: 1rem/1.6 var(--font), system-ui, sans-serif;
+  font: 1.0625rem/1.6 var(--font), system-ui, sans-serif;
   overflow-wrap: break-word;
 }
 
-/* Content sits in the middle column. The page header fills all three. */
 main
 {
   display: grid;
-  grid-template-columns: minmax(1rem, 1fr) minmax(0, 60rem) minmax(1rem, 1fr);
+  grid-template-columns: minmax(1rem, 1fr) minmax(0, 66rem) minmax(1rem, 1fr);
   padding-bottom: 5rem;
 }
 
@@ -66,14 +63,16 @@ main.narrow
 h1, h2, h3
 {
   margin: 0;
+  font-weight: 600;
   line-height: 1.2;
   text-wrap: balance;
 }
 
 h1
 {
-  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
-  font-weight: 700;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
   letter-spacing: -0.02em;
 }
 
@@ -94,7 +93,7 @@ p
 
 section
 {
-  margin-top: 2.5rem;
+  margin-top: 3.5rem;
 }
 
 .page-head + section
@@ -116,7 +115,7 @@ a
 code
 {
   padding: 0.1em 0.35em;
-  background: #f0f0ec;
+  background: var(--tint);
   border-radius: 0.25rem;
 }
 
@@ -131,16 +130,15 @@ code
   outline-offset: 2px;
 }
 
-/* Header and page band */
+/* Header and page title */
 
 .site-header
 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.5rem;
-  padding: 0.75rem max(1rem, calc(50vw - 30rem));
-  background: var(--band);
+  gap: 0.25rem 2rem;
+  padding: 1rem max(1rem, calc(50vw - 33rem));
 }
 
 .site-header a
@@ -155,7 +153,7 @@ code
   align-items: center;
   gap: 0.5rem;
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .site-header nav
@@ -163,32 +161,33 @@ code
   display: flex;
   flex: 1;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  gap: 0.25rem 1.5rem;
 }
 
 .site-header nav a
 {
-  padding: 0.4rem 0.875rem;
-  border-radius: 2rem;
+  padding: 0.5rem 0;
+  border: solid transparent;
+  border-width: 3px 0;
   font-weight: 500;
 }
 
 .site-header nav a:hover
 {
-  background: var(--band-deep);
+  border-bottom-color: var(--line);
 }
 
 .site-header nav a[aria-current]
 {
-  background: var(--ink);
-  color: #ffffff;
+  border-bottom-color: var(--band);
 }
 
 .account
 {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
+  color: var(--muted);
 }
 
 .account form
@@ -198,18 +197,14 @@ code
 
 .page-head
 {
-  grid-column: 1 / -1;
-  margin-bottom: 2rem;
-  padding: 1.75rem max(1rem, calc(50% - 30rem)) 2.25rem;
-  background: var(--band);
-  overflow: hidden;
+  margin: 2rem 0 2.5rem;
 }
 
 .page-head-inner
 {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: end;
   justify-content: space-between;
   gap: 1.25rem 2rem;
 }
@@ -220,31 +215,21 @@ code
   min-width: 0;
 }
 
-.page-head .button
+.page-head h1
 {
-  background: var(--ink);
+  max-width: 18em;
 }
 
-.page-head .button:hover
+.page-head p
 {
-  background: #000000;
-}
-
-.page-head-text a
-{
-  color: var(--ink);
+  margin: 0.75rem 0 0;
 }
 
 .back
 {
   display: inline-block;
-  margin-bottom: 0.625rem;
+  margin-bottom: 1rem;
   font-weight: 500;
-}
-
-.page-head p
-{
-  margin-bottom: 0;
 }
 
 .meta
@@ -252,16 +237,131 @@ code
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem 1.25rem;
 }
 
 .answer-sheet
 {
   display: block;
-  flex: 0 1 21rem;
-  width: 21rem;
-  max-width: 100%;
-  margin: -1.5rem 0 -4.5rem;
+}
+
+/* Student home */
+
+.spotlight
+{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25rem;
+  gap: 2rem;
+  margin-top: 0.5rem;
+  padding: 2.75rem 2rem 2.75rem 3rem;
+  background: var(--band);
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.spotlight-text
+{
+  align-self: center;
+}
+
+.spotlight h1
+{
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.spotlight h2
+{
+  margin: 1.25rem 0 1rem;
+  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+/* The sheet runs off the bottom edge of the panel. */
+.spotlight .answer-sheet
+{
+  align-self: end;
+  width: 100%;
+  margin-bottom: -5rem;
+}
+
+.spotlight-action
+{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin: 2rem 0 0;
+}
+
+.spotlight .button
+{
+  padding: 0.875rem 1.75rem;
+  background: var(--ink);
+  font-size: 1.125rem;
+}
+
+.spotlight .button:hover
+{
+  background: #000000;
+}
+
+.spotlight .badge.late
+{
+  color: #8c1231;
+}
+
+/* The title's link covers the whole entry. */
+.entry
+{
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 9rem;
+  align-items: center;
+  gap: 0.25rem 2.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.entry h3
+{
+  font-size: 1.25rem;
+}
+
+.entry p
+{
+  margin: 0.25rem 0 0;
+}
+
+.entry a
+{
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.entry a::after
+{
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.entry:hover a
+{
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.entry .badge
+{
+  grid-column: 3;
+}
+
+.entry .score-line
+{
+  margin: 0;
 }
 
 /* Login */
@@ -297,8 +397,8 @@ main.login > *
 
 .login-art .answer-sheet
 {
-  flex: none;
   width: 34rem;
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -339,7 +439,6 @@ main.login > *
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: 0 1px 2px rgb(35 33 28 / 6%), 0 6px 16px rgb(35 33 28 / 5%);
 }
 
 .card > :first-child, .card > form:first-child > :first-child
@@ -375,7 +474,6 @@ main.login > *
 .link-card
 {
   position: relative;
-  transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .link-card a
@@ -394,8 +492,7 @@ main.login > *
 
 .link-card:hover
 {
-  box-shadow: 0 2px 4px rgb(35 33 28 / 8%), 0 12px 28px rgb(35 33 28 / 12%);
-  transform: translateY(-2px);
+  border-color: var(--ink);
 }
 
 .empty
@@ -406,67 +503,51 @@ main.login > *
   border: 2px dashed var(--line);
   border-radius: var(--radius);
   color: var(--muted);
-  text-align: center;
 }
 
-.next
-{
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  margin-top: -3.5rem;
-  padding: 1.75rem;
-}
-
-.next h2
-{
-  font-size: 1.75rem;
-}
-
-.next .button
-{
-  padding: 0.75rem 2rem;
-  font-size: 1.125rem;
-}
-
-.tag
-{
-  margin: 0 0 0.25rem;
-  color: var(--accent);
-  font-weight: 600;
-}
-
+/* A status is a bubble and a word: empty, half filled or filled. */
 .badge
 {
-  display: inline-block;
-  padding: 0.2rem 0.75rem;
-  background: #ecebe6;
-  color: var(--ink);
-  border-radius: 1rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
   white-space: nowrap;
+}
+
+.badge::before
+{
+  content: '';
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
 }
 
 .badge.active
 {
-  background: var(--active-soft);
   color: var(--accent-deep);
+}
+
+.badge.active::before
+{
+  background: linear-gradient(90deg, currentcolor 50%, transparent 50%);
 }
 
 .badge.good
 {
-  background: var(--good-soft);
   color: var(--good);
 }
 
 .badge.late
 {
-  background: var(--late-soft);
   color: var(--late);
+}
+
+.badge.good::before, .badge.late::before
+{
+  background: currentcolor;
 }
 
 /* Answer-sheet bubbles */
@@ -500,7 +581,7 @@ main.login > *
 
 .bubbles .wrong
 {
-  border-color: var(--pink);
+  border-color: var(--print);
 }
 
 .score-line
@@ -514,18 +595,15 @@ main.login > *
 .score
 {
   display: grid;
-  justify-items: center;
-  gap: 0.375rem;
-  padding: 1.25rem 1.75rem;
-  background: var(--card);
-  border-radius: var(--radius);
+  text-align: right;
 }
 
 .score strong
 {
-  font-size: 3.5rem;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: clamp(4rem, 3rem + 4vw, 6rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
 .review
@@ -568,7 +646,7 @@ input, select, textarea
   padding: 0.5rem 0.75rem;
   background: #ffffff;
   color: inherit;
-  border: 1.5px solid #8d897e;
+  border: 1.5px solid #858a9a;
   border-radius: 0.5rem;
   font: inherit;
   font-weight: 400;
@@ -665,7 +743,7 @@ button, .button
   background: var(--accent);
   color: #ffffff;
   border: 1.5px solid transparent;
-  border-radius: 2rem;
+  border-radius: 0.625rem;
   font: inherit;
   font-weight: 600;
   text-align: center;
@@ -824,9 +902,10 @@ button:disabled
 .split
 {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 18rem;
+  grid-template-columns: minmax(0, 42rem) 17rem;
   align-items: start;
-  gap: 1.5rem;
+  justify-content: space-between;
+  gap: 3rem;
 }
 
 .split .side
@@ -837,7 +916,8 @@ button:disabled
 
 .lesson
 {
-  padding: 1.75rem 2rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
 }
 
 .lesson > :first-child
@@ -847,32 +927,68 @@ button:disabled
 
 .lesson h2
 {
-  margin: 2rem 0 0.75rem;
-  font-size: 1.5rem;
+  margin: 3.5rem 0 0.75rem;
+  font-size: 2rem;
+  letter-spacing: -0.015em;
 }
 
 .lesson h3
 {
-  margin: 2rem 0 0.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-  font-size: 1.1875rem;
+  margin: 3.25rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.lesson h2 + h3
+{
+  margin-top: 1.5rem;
 }
 
 .lesson li
 {
-  margin: 0.375rem 0;
+  margin: 0.5rem 0;
 }
 
 .lesson li::marker
 {
   color: var(--accent);
+  font-weight: 600;
 }
 
-.lesson table
+/* Like a line marked with a highlighter. */
+.lesson blockquote
 {
-  display: block;
-  overflow-x: auto;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--marker);
+  border-radius: var(--radius);
+}
+
+.lesson blockquote > :first-child
+{
+  margin-top: 0;
+}
+
+.lesson blockquote > :last-child
+{
+  margin-bottom: 0;
+}
+
+.lesson .katex-display
+{
+  margin: 1.25rem 0;
+  padding: 1.125rem 1rem;
+  background: var(--tint);
+  border-radius: var(--radius);
+}
+
+.resources
+{
+  margin-top: 2rem;
+}
+
+.resources h2
+{
+  font-size: 1.125rem;
 }
 
 .resources li
@@ -888,13 +1004,16 @@ button:disabled
 
 .resources span
 {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .quiz-card
 {
-  background: var(--active-soft);
-  border-color: transparent;
+  max-width: 26rem;
+  padding: 1.5rem;
+  background: var(--print-soft);
+  border: 2px solid var(--print);
+  border-radius: var(--radius);
 }
 
 .quiz-card button, .quiz-card .button
@@ -939,7 +1058,7 @@ button:disabled
 .skill-counts li
 {
   padding: 0.25rem 0.875rem;
-  background: var(--active-soft);
+  background: var(--tint);
   border-radius: 1rem;
 }
 
@@ -947,69 +1066,118 @@ button:disabled
 
 .quiz
 {
-  width: 100%;
-  max-width: 46rem;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 14.5rem minmax(0, 44rem);
+  align-items: start;
+  justify-content: space-between;
+  gap: 3rem;
+  margin: 0;
 }
 
-.progress
+/* Printed in pink, like the real thing. */
+.sheet
 {
   position: sticky;
-  top: 0.75rem;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-bottom: 1.25rem;
-  padding: 0.75rem 1.25rem;
-  background: var(--ink);
-  color: #ffffff;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  padding: 1rem 1.125rem;
+  background: var(--print-soft);
+  border: 2px solid var(--print);
   border-radius: var(--radius);
+  overflow-y: auto;
 }
 
-.jump
+.sheet-summary
+{
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.sheet-rows a
 {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+  border-radius: 0.375rem;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.jump a
+.sheet-rows a:hover .sheet-number
+{
+  text-decoration: underline;
+}
+
+.sheet-number
+{
+  flex: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet i
 {
   display: grid;
   place-items: center;
   width: 1.75rem;
   height: 1.75rem;
-  border: 2px solid #a5a196;
+  background: #ffffff;
+  border: 2px solid var(--print);
   border-radius: 50%;
-  color: #ffffff;
-  font-size: 0.8125rem;
+  color: #ab3d58;
+  font-size: 0.75rem;
+  font-style: normal;
   font-weight: 600;
-  text-decoration: none;
+  line-height: 1;
 }
 
-.jump a.filled
+.sheet .filled i.filled
 {
-  background: var(--band);
-  color: var(--ink);
-  border-color: var(--band);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
 }
 
-.jump a:focus-visible
+.sheet i.right
 {
-  outline-color: #ffffff;
+  background: var(--good);
+  border-color: var(--good);
+  color: #ffffff;
 }
 
-/* A floated legend stays inside the card instead of on its border. */
+.sheet i.wrong
+{
+  background: var(--late);
+  border-color: var(--late);
+  color: #ffffff;
+}
+
+.sheet i.missed
+{
+  border-color: var(--good);
+  color: var(--good);
+}
+
+fieldset.question
+{
+  padding: 0;
+  border: 0;
+}
+
+.question + .question, .finish
+{
+  margin-top: 4rem;
+}
+
+/* A floated legend sits in the normal flow instead of on the border. */
 fieldset.question legend
 {
   float: left;
   width: 100%;
   margin-bottom: 0.5rem;
   padding: 0;
-  font-size: 1.0625rem;
+  font-size: 1.375rem;
 }
 
 fieldset.question legend + *
@@ -1019,7 +1187,7 @@ fieldset.question legend + *
 
 .question > p
 {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
 }
 
 .choice
@@ -1027,13 +1195,12 @@ fieldset.question legend + *
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.875rem;
-  min-height: 3.25rem;
-  margin: 0.625rem 0;
-  padding: 0.5rem 0.875rem;
-  background: #ffffff;
-  border: 1.5px solid var(--line);
-  border-radius: 0.75rem;
+  gap: 1rem;
+  min-height: 3.5rem;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.0625rem;
   font-weight: 400;
 }
 
@@ -1049,6 +1216,7 @@ fieldset.question legend + *
   border-radius: 50%;
   font-size: 0.9375rem;
   font-weight: 600;
+  transition: background 0.12s, color 0.12s;
 }
 
 label.choice
@@ -1058,7 +1226,7 @@ label.choice
 
 label.choice:hover
 {
-  border-color: var(--ink);
+  background: var(--tint);
 }
 
 /* The bubble replaces the radio button, which still takes focus and clicks. */
@@ -1074,8 +1242,7 @@ label.choice input
 
 label.choice:has(:checked)
 {
-  background: #fff6db;
-  border-color: var(--ink);
+  background: var(--marker);
 }
 
 label.choice:has(:checked) .letter
@@ -1093,7 +1260,6 @@ label.choice:has(:focus-visible)
 .choice.good
 {
   background: var(--good-soft);
-  border-color: var(--good);
 }
 
 .choice.good .letter
@@ -1106,7 +1272,6 @@ label.choice:has(:focus-visible)
 .choice.late
 {
   background: var(--late-soft);
-  border-color: var(--late);
 }
 
 .choice.late .letter
@@ -1128,7 +1293,7 @@ label.choice:has(:focus-visible)
 {
   margin-top: 1rem;
   padding: 0.875rem 1.125rem;
-  background: #f6f5f1;
+  background: var(--tint);
   border-radius: 0.75rem;
 }
 
@@ -1148,7 +1313,10 @@ label.choice:has(:focus-visible)
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 2rem;
+  gap: 1rem 2rem;
+  padding: 1.5rem;
+  background: var(--tint);
+  border-radius: var(--radius);
 }
 
 .finish p
@@ -1163,6 +1331,7 @@ details > .list
 
 .katex-display
 {
+  padding: 2px 0;
   overflow-x: auto;
   overflow-y: hidden;
 }
@@ -1188,35 +1357,149 @@ details > .list
   .site-header nav
   {
     flex-basis: 100%;
-    margin-left: -0.5rem;
+    gap: 0.25rem clamp(0.625rem, 3.5vw, 1.5rem);
   }
 
   .site-header nav a
   {
-    padding: 0.4rem 0.7em;
-    font-size: clamp(0.8125rem, 3.6vw, 1rem);
+    font-size: clamp(0.8125rem, 3.9vw, 1.0625rem);
   }
 
-  .progress
+  html
   {
-    padding: 0.75rem 1rem;
-  }
-
-  .jump
-  {
-    gap: 0.2rem;
+    scroll-padding-top: 6.5rem;
   }
 
   .page-head
   {
-    padding-top: 1rem;
+    margin: 1rem 0 1.75rem;
   }
 
-  .page-head .answer-sheet
+  .score
   {
-    width: 15rem;
-    flex-basis: 15rem;
-    margin: -1rem auto -3rem;
+    text-align: left;
+  }
+
+  .spotlight
+  {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .spotlight .answer-sheet
+  {
+    width: 19rem;
+    max-width: 100%;
+    margin: 0 auto -5rem;
+  }
+
+  .entry
+  {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .entry .badge
+  {
+    grid-column: 1;
+  }
+
+  .lesson
+  {
+    font-size: 1.0625rem;
+  }
+
+  .lesson h2
+  {
+    font-size: 1.625rem;
+  }
+
+  .lesson h3
+  {
+    margin-top: 2.5rem;
+    font-size: 1.3125rem;
+  }
+
+  .quiz
+  {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  /* One line that stays at the top of the screen. */
+  .sheet
+  {
+    top: 0;
+    z-index: 1;
+    margin: 0 -1rem;
+    padding: 0.625rem 1rem 0.75rem;
+    border-width: 0 0 2px;
+    border-radius: 0;
+  }
+
+  .sheet-summary
+  {
+    margin-bottom: 0.375rem;
+    font-size: 1rem;
+  }
+
+  .sheet-rows
+  {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .sheet-rows a
+  {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sheet i
+  {
+    display: none;
+  }
+
+  .sheet-number
+  {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 100%;
+    max-width: 2rem;
+    aspect-ratio: 1;
+    background: #ffffff;
+    border: 2px solid var(--print);
+    border-radius: 50%;
+    font-size: 0.875rem;
+  }
+
+  .sheet .filled .sheet-number
+  {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+  }
+
+  .sheet .right .sheet-number
+  {
+    background: var(--good);
+    border-color: var(--good);
+    color: #ffffff;
+  }
+
+  .sheet .wrong .sheet-number
+  {
+    background: var(--late);
+    border-color: var(--late);
+    color: #ffffff;
+  }
+
+  .question + .question, .finish
+  {
+    margin-top: 3rem;
   }
 
   main.login
@@ -1244,7 +1527,7 @@ details > .list
   .split
   {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    gap: 3rem;
   }
 
   .split .side
@@ -1292,9 +1575,18 @@ details > .list
   }
 }
 
+/* Tablets have room for the picture beside the text. */
+@media (min-width: 40rem) and (max-width: 48rem)
+{
+  .spotlight
+  {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce)
 {
-  .link-card
+  .letter
   {
     transition: none;
   }

@@ -16,11 +16,12 @@ interface Props
     explanation: string;
   };
   answerLabel: string;
+  id?: string;
   heading: 'h2' | 'h3';
 }
 
 // A question after submission, with the given answer, the right one and why.
-export function ReviewedQuestion({ question, answerLabel, heading: Heading }: Props)
+export function ReviewedQuestion({ question, answerLabel, id, heading: Heading }: Props)
 {
   function describeChoice(letter: string): string
   {
@@ -32,7 +33,7 @@ export function ReviewedQuestion({ question, answerLabel, heading: Heading }: Pr
   }
 
   return (
-    <li className="card question">
+    <li id={id} className="question">
       <div className="row">
         <Heading>Question {question.position}</Heading>
         <span className={`badge ${question.is_correct ? 'good' : 'late'}`}>
