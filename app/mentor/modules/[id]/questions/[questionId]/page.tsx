@@ -27,7 +27,7 @@ export default async function EditQuestionPage({ params }: PageProps<'/mentor/mo
       <PageHeader title="Edit question" back={{ href: `/mentor/modules/${moduleId}`, label: 'Module' }}>
         <p>Changes do not affect quizzes that are already graded.</p>
       </PageHeader>
-      <div className="card">
+      <div className="form">
         <QuestionForm
           moduleId={moduleId}
           question={{

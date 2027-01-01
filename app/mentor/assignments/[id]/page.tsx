@@ -26,7 +26,7 @@ export default async function EditAssignmentPage({ params }: PageProps<'/mentor/
       </PageHeader>
       {assignment.status === 'assigned'
         ? (
-          <div className="card form-card">
+          <div className="panel form-card">
             <ActionForm action={updateAssignment.bind(null, id)} submitLabel="Save changes">
               <ScheduleFields kind={assignment.kind} releaseAt={assignment.release_at} dueAt={assignment.due_at} />
             </ActionForm>

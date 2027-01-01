@@ -5,12 +5,15 @@ export interface SheetRow
   picked: string | null;
   // Only known after submission.
   correct?: string;
+  // Where the row leads. Null when its question is not on the page.
+  href?: string | null;
 }
 
 interface Props
 {
   rows: SheetRow[];
   summary: string;
+  label?: string;
 }
 
 function describeRow(row: SheetRow): string
@@ -50,21 +53,26 @@ function rowTone(row: SheetRow): string | undefined
 
 // The answer sheet beside a quiz. Each row links to its question. On a phone only
 // the numbers show, in one line.
-export function QuizSheet({ rows, summary }: Props)
+export function QuizSheet({ rows, summary, label = 'Questions' }: Props)
 {
   return (
-    <nav className="sheet" aria-label="Questions">
+    <nav className="sheet" aria-label={label}>
       <strong className="sheet-summary">{summary}</strong>
       <div className="sheet-rows">
-        {rows.map((row, index) => (
-          <a
-            key={index} href={`#question-${index + 1}`} className={rowTone(row)}
-            aria-label={`Question ${index + 1}, ${describeRow(row)}`}
-          >
-            <span className="sheet-number">{index + 1}</span>
-            {LETTERS.map((letter) => <i key={letter} className={bubbleTone(row, letter)}>{letter}</i>)}
-          </a>
-        ))}
+        {rows.map((row, index) =>
+        {
+          const { href = `#question-${index + 1}` } = row;
+          const description = `Question ${index + 1}, ${describeRow(row)}`;
+          const content = (
+            <>
+              <span className="sheet-number">{index + 1}</span>
+              {LETTERS.map((letter) => <i key={letter} className={bubbleTone(row, letter)}>{letter}</i>)}
+            </>
+          );
+          return href === null
+            ? <div key={index} role="img" className={rowTone(row)} aria-label={description}>{content}</div>
+            : <a key={index} href={href} className={rowTone(row)} aria-label={description}>{content}</a>;
+        })}
       </div>
     </nav>
   );

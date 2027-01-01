@@ -48,7 +48,7 @@ export default async function AssignPage({ searchParams }: PageProps<'/mentor/as
   return (
     <>
       <PageHeader title="Assign a module" />
-      <div className="card form-card">
+      <div className="panel form-card">
         <ActionForm action={createAssignment} submitLabel="Assign">
           <label>
             Student

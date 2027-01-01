@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import { Bubbles } from '@/components/bubbles';
 import { LocalTime } from '@/components/local-time';
 import { PageHeader } from '@/components/page-header';
+import { QuizSheet } from '@/components/quiz-sheet';
 import { ReviewedQuestion } from '@/components/reviewed-question';
 import { describeKind } from '@/lib/assignments';
 import { requireRole } from '@/lib/auth';
@@ -49,40 +49,54 @@ export default async function ModuleDetailPage({ params }: PageProps<'/mentor/re
         const answered = [...attempt.attempt_questions].sort((a, b) => a.position - b.position);
         const missed = answered.filter((row) => !row.responses?.is_correct);
         return (
-          <section key={attempt.id}>
-            <div className="row">
-              <h2>Attempt {attempts.length - index}: {attempt.score_pct}%</h2>
-              <Bubbles marks={answered.map((row) => (row.responses?.is_correct ? 'right' : 'wrong'))} />
+          <section key={attempt.id} className="attempt">
+            <div className="attempt-head">
+              <div>
+                <h2>Attempt {attempts.length - index}</h2>
+                <p className="muted">
+                  {describeKind(attempt.assignments.kind)} · Submitted <LocalTime iso={attempt.submitted_at!} />
+                </p>
+              </div>
+              <p className="big-score">{attempt.score_pct}%</p>
             </div>
-            <p className="muted">
-              {describeKind(attempt.assignments.kind)} · Submitted <LocalTime iso={attempt.submitted_at!} />
-            </p>
-            {missed.length === 0
-              ? <p>No missed questions.</p>
-              : (
-                <details open={index === 0}>
-                  <summary>Missed questions: {missed.length}</summary>
-                  <ol className="list">
-                    {missed.map(({ position, responses, questions }) => (
-                      <ReviewedQuestion
-                        key={questions.id}
-                        answerLabel="Her answer"
-                        heading="h3"
-                        question={{
-                          position,
-                          skill: questions.module_skills.skills.name,
-                          prompt: questions.prompt,
-                          choices: questions.choices,
-                          answer: responses?.answer ?? null,
-                          is_correct: false,
-                          correct_answer: questions.answer_keys?.answer ?? '',
-                          explanation: questions.answer_keys?.explanation ?? '',
-                        }}
-                      />
-                    ))}
-                  </ol>
-                </details>
-              )}
+            <div className="quiz">
+              <QuizSheet
+                label={`Attempt ${attempts.length - index}`}
+                summary={`${answered.length - missed.length} of ${answered.length} correct`}
+                rows={answered.map(({ position, responses, questions }) => ({
+                  picked: responses?.answer ?? null,
+                  correct: questions.answer_keys?.answer ?? '',
+                  href: responses?.is_correct ? null : `#${attempt.id}-${position}`,
+                }))}
+              />
+              {missed.length === 0
+                ? <p>No missed questions.</p>
+                : (
+                  <details open={index === 0}>
+                    <summary>Missed questions: {missed.length}</summary>
+                    <ol className="list">
+                      {missed.map(({ position, responses, questions }) => (
+                        <ReviewedQuestion
+                          key={questions.id}
+                          id={`${attempt.id}-${position}`}
+                          answerLabel="Her answer"
+                          heading="h3"
+                          question={{
+                            position,
+                            skill: questions.module_skills.skills.name,
+                            prompt: questions.prompt,
+                            choices: questions.choices,
+                            answer: responses?.answer ?? null,
+                            is_correct: false,
+                            correct_answer: questions.answer_keys?.answer ?? '',
+                            explanation: questions.answer_keys?.explanation ?? '',
+                          }}
+                        />
+                      ))}
+                    </ol>
+                  </details>
+                )}
+            </div>
           </section>
         );
       })}

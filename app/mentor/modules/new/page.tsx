@@ -8,7 +8,7 @@ export default function NewModulePage()
       <PageHeader title="New module" back={{ href: '/mentor/modules', label: 'Modules' }}>
         <p>Save the module first. Then you can add resources and questions.</p>
       </PageHeader>
-      <div className="card"><ModuleForm /></div>
+      <div className="form"><ModuleForm /></div>
     </>
   );
 }

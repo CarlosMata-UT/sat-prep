@@ -11,8 +11,8 @@ export default async function TimelinePage()
   const { supabase } = await requireRole('mentor');
   const assignments = unwrap(await supabase.from('assignments')
     .select('id, kind, status, release_at, due_at, completed_at, student_id, module_id, modules(title)')
-    .order('release_at')
-    .order('created_at'));
+    .order('release_at', { ascending: false })
+    .order('created_at', { ascending: false }));
 
   const released = assignments.filter((assignment) => isPast(assignment.release_at));
   const upcoming = assignments.filter((assignment) => !isPast(assignment.release_at));
@@ -24,13 +24,13 @@ export default async function TimelinePage()
         <p className="when">
           {isPast(assignment.release_at) ? 'Released' : 'Releases'} <LocalTime iso={assignment.release_at} />
         </p>
-        <article className="card">
-          <div className="row">
+        <article>
+          <div>
             <h2>{assignment.modules?.title}</h2>
-            <StatusBadge assignment={assignment} />
+            <p>{describeKind(assignment.kind)} · Due <LocalTime iso={assignment.due_at} /></p>
+            {assignment.completed_at && <p>Completed <LocalTime iso={assignment.completed_at} /></p>}
           </div>
-          <p>{describeKind(assignment.kind)} · Due <LocalTime iso={assignment.due_at} /></p>
-          {assignment.completed_at && <p>Completed <LocalTime iso={assignment.completed_at} /></p>}
+          <StatusBadge assignment={assignment} />
           {assignment.status === 'completed' && (
             <Link href={`/mentor/review/${assignment.student_id}/${assignment.module_id}`}>See attempts</Link>
           )}
@@ -49,9 +49,9 @@ export default async function TimelinePage()
         ? <p className="empty">Nothing is assigned yet.</p>
         : (
           <ol className="timeline">
-            {released.map(renderItem)}
-            <li className="now"><strong>Now</strong></li>
             {upcoming.map(renderItem)}
+            <li className="now"><strong>Now</strong></li>
+            {released.map(renderItem)}
           </ol>
         )}
     </>

@@ -44,9 +44,9 @@ export async function QuestionForm({ moduleId, question }: Props)
         <legend>Choices (select the correct one)</legend>
         {LETTERS.map((letter, index) => (
           <div key={letter} className="choice-edit">
-            <label className="check">
+            <label className="answer">
               <input type="radio" name="answer" value={letter} required defaultChecked={question?.answer === letter} />
-              {letter}
+              <span className="letter">{letter}</span>
             </label>
             <input
               name="choices" aria-label={`Choice ${letter}`} required maxLength={1000}

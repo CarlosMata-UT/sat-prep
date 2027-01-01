@@ -8,7 +8,7 @@ export default async function NewQuestionPage({ params }: PageProps<'/mentor/mod
   return (
     <>
       <PageHeader title="New question" back={{ href: `/mentor/modules/${moduleId}`, label: 'Module' }} />
-      <div className="card"><QuestionForm moduleId={moduleId} /></div>
+      <div className="form"><QuestionForm moduleId={moduleId} /></div>
     </>
   );
 }

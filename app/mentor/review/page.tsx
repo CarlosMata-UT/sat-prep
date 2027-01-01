@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ScoreBubbles } from '@/components/bubbles';
 import { LocalTime } from '@/components/local-time';
 import { PageHeader } from '@/components/page-header';
 import { requireRole } from '@/lib/auth';
@@ -29,7 +28,7 @@ export default async function NeedsAttentionPage()
         <p>{reviews.length === 1 ? '1 module' : `${reviews.length} modules`}, most serious first</p>
       </PageHeader>
       {reviews.length === 0 && <p className="empty">Nothing needs attention right now.</p>}
-      <ol className="list">
+      <ol className="list reviews">
         {reviews.map((review) =>
         {
           const retake = open.find((assignment) =>
@@ -40,25 +39,24 @@ export default async function NeedsAttentionPage()
             kind: suggestedKind(review.recommendation),
           });
           return (
-            <li key={`${review.student_id}/${review.module_id}`} className="card review">
+            <li key={`${review.student_id}/${review.module_id}`} className="review">
               <p className="big-score">{review.score_pct}%</p>
-              <div>
-                <div className="row">
-                  <h2>
-                    <Link href={`/mentor/review/${review.student_id}/${review.module_id}`}>
-                      {modules.get(review.module_id)}
-                    </Link>
-                  </h2>
-                  <span className="badge late">{describeRecommendation(review.recommendation)}</span>
-                </div>
+              <div className="review-text">
+                <h2>
+                  <Link href={`/mentor/review/${review.student_id}/${review.module_id}`}>
+                    {modules.get(review.module_id)}
+                  </Link>
+                </h2>
                 <p>
                   {students.get(review.student_id)} · {review.attempt_count} {review.attempt_count === 1 ? 'attempt' : 'attempts'}
                 </p>
-                <p><ScoreBubbles score={review.score_pct} /></p>
                 <p>Weak skills: {review.weak_skills.length > 0 ? review.weak_skills.join(', ') : 'none'}</p>
+              </div>
+              <div className="review-action">
+                <strong>{describeRecommendation(review.recommendation)}</strong>
                 {retake
-                  ? <p><strong>Retake assigned</strong> · Due <LocalTime iso={retake.due_at} /></p>
-                  : <p><Link className="button" href={`/mentor/assign?${query}`}>Assign</Link></p>}
+                  ? <p>Retake assigned · Due <LocalTime iso={retake.due_at} /></p>
+                  : <Link className="button" href={`/mentor/assign?${query}`}>Assign</Link>}
               </div>
             </li>
           );
