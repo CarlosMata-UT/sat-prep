@@ -13,7 +13,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "seed": "node --env-file=.env.local scripts/seed.ts",
+    "seed": "node --experimental-strip-types --env-file=.env.local scripts/seed.ts",
     "db:types": "supabase gen types typescript --local --schema public > lib/supabase/database.types.ts"
   },
   "dependencies": {
