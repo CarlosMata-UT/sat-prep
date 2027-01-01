@@ -70,6 +70,16 @@ describe('drawing questions', () =>
     expect(new Set([...first.questionIds, ...second.questionIds]).size).toBe(20);
   });
 
+  it('draws 20 questions for a unit exam, and 20 different ones for a retake', async () =>
+  {
+    const exam = await fixture.module([14, 13, 13], true, 20);
+    const first = await newQuiz(exam);
+    const second = await newQuiz(exam);
+    expect(first.questionIds).toHaveLength(20);
+    expect(new Set([...first.questionIds, ...second.questionIds]).size).toBe(40);
+    expect(must(await submit(first.attemptId, buildAnswers(exam, first.questionIds, 15)))).toBe(75);
+  });
+
   it('keeps the same quiz when it is started again, even at the same moment', async () =>
   {
     const assignmentId = await fixture.assignment(mentor, student, quizModule);

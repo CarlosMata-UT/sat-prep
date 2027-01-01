@@ -132,7 +132,8 @@ The student wants to emphasize a similarity between koalas and giant pandas. Whi
         'Koalas eat eucalyptus leaves, but giant pandas eat a different plant, bamboo.',
       ],
       answer: 'B',
-      explanation: 'The goal needs both animals and something they share: relying mainly on one plant. The last choice turns the same facts into a difference.',
+      explanation: 'The goal needs both animals and something they share: relying mainly on one plant. Choice D turns the same facts into a difference.',
+      formerExplanation: 'The goal needs both animals and something they share: relying mainly on one plant. The last choice turns the same facts into a difference.',
     },
     {
       skill: SKILL,
@@ -151,7 +152,8 @@ The student wants to introduce Hedy Brandt to an audience unfamiliar with her. W
         "Brandt's factory photographs are well known for the unusual angle she often used.",
       ],
       answer: 'C',
-      explanation: "An audience that doesn't know her needs to be told who she was. Only the first choice does that.",
+      explanation: "An audience that doesn't know her needs to be told who she was. Only choice C does that.",
+      formerExplanation: "An audience that doesn't know her needs to be told who she was. Only the first choice does that.",
     },
     {
       skill: SKILL,
@@ -189,7 +191,8 @@ The student wants to explain why the Strand Bridge was closed. Which choice most
         'Although it was made of iron, the Strand Bridge remained open until 1971.',
       ],
       answer: 'B',
-      explanation: 'The goal asks for a reason. Only the first choice mentions the rust.',
+      explanation: 'The goal asks for a reason. Only choice B mentions the rust.',
+      formerExplanation: 'The goal asks for a reason. Only the first choice mentions the rust.',
     },
     {
       skill: SKILL,
@@ -227,7 +230,8 @@ The student wants to explain an advantage of wind turbines over solar panels. Wh
         'Both wind turbines and solar panels are able to produce clean power.',
       ],
       answer: 'A',
-      explanation: 'An advantage of wind must say what wind does better. The third choice mainly stresses an advantage of solar panels.',
+      explanation: 'An advantage of wind must say what wind does better. Choice C mainly stresses an advantage of solar panels.',
+      formerExplanation: 'An advantage of wind must say what wind does better. The third choice mainly stresses an advantage of solar panels.',
     },
     {
       skill: SKILL,
@@ -246,7 +250,8 @@ The student wants to describe what *Salt Road* is about to an audience already f
         'Irina Volkov was a writer whose 1952 novel was later turned into a well-known film.',
       ],
       answer: 'C',
-      explanation: "The goal is the subject of the book. Only the first choice mentions the sisters and the ferry, and it doesn't explain who Volkov is.",
+      explanation: "The goal is the subject of the book. Only choice C mentions the sisters and the ferry, and it doesn't explain who Volkov is.",
+      formerExplanation: "The goal is the subject of the book. Only the first choice mentions the sisters and the ferry, and it doesn't explain who Volkov is.",
     },
     {
       skill: SKILL,
@@ -284,7 +289,8 @@ The student wants to present one benefit **and** one drawback of using glass ins
         'Plastic is lighter than glass, and moving lighter goods uses less fuel than moving heavier ones.',
       ],
       answer: 'B',
-      explanation: 'The goal has two parts. Only the first choice gives a benefit (recycling) and a drawback (weight and fuel).',
+      explanation: 'The goal has two parts. Only choice B gives a benefit (recycling) and a drawback (weight and fuel).',
+      formerExplanation: 'The goal has two parts. Only the first choice gives a benefit (recycling) and a drawback (weight and fuel).',
     },
     {
       skill: SKILL,
@@ -303,7 +309,8 @@ The student wants to explain why car traffic fell only slightly. Which choice mo
         'Car traffic fell by only 3 percent because most new bus passengers used to walk or cycle.',
       ],
       answer: 'D',
-      explanation: "The reason is who the new passengers were: people who hadn't been driving. Only the first choice gives it.",
+      explanation: "The reason is who the new passengers were: people who hadn't been driving. Only choice D gives it.",
+      formerExplanation: "The reason is who the new passengers were: people who hadn't been driving. Only the first choice gives it.",
     },
     {
       skill: SKILL,
@@ -379,7 +386,8 @@ The student wants to make a generalization about how origami is used in engineer
         'Origami is an art in which pieces of paper are folded into shapes.',
       ],
       answer: 'C',
-      explanation: "A generalization covers many cases. The telescope and the airbag are single examples, and the last choice isn't about engineering.",
+      explanation: "A generalization covers many cases. The telescope and the airbag are single examples, and choice D isn't about engineering.",
+      formerExplanation: "A generalization covers many cases. The telescope and the airbag are single examples, and the last choice isn't about engineering.",
     },
     {
       skill: SKILL,
@@ -398,7 +406,8 @@ The student wants to present the study's conclusion that ravens can plan ahead a
         'Ravens may be able to plan ahead, according to a study in which a box and a stone were used.',
       ],
       answer: 'A',
-      explanation: "Two parts are needed: the conclusion and the evidence. The last choice gives the conclusion but doesn't say what the ravens did.",
+      explanation: "Two parts are needed: the conclusion and the evidence. Choice D gives the conclusion but doesn't say what the ravens did.",
+      formerExplanation: "Two parts are needed: the conclusion and the evidence. The last choice gives the conclusion but doesn't say what the ravens did.",
     },
     {
       skill: SKILL,
@@ -417,7 +426,8 @@ The student wants to emphasize how much the library's collection has grown. Whic
         'With a collection of 240,000 books, the library in Carter City is open to the public today.',
       ],
       answer: 'A',
-      explanation: 'Growth needs a starting number and a later one. Only the first choice has both.',
+      explanation: 'Growth needs a starting number and a later one. Only choice A has both.',
+      formerExplanation: 'Growth needs a starting number and a later one. Only the first choice has both.',
     },
     {
       skill: SKILL,
@@ -436,7 +446,8 @@ The student wants to explain how the special pen works. Which choice most effect
         'The special pen uses gas to push its ink out, so it does not depend on gravity.',
       ],
       answer: 'D',
-      explanation: 'How it works is the gas that pushes the ink. The second choice says what the pen can do, not how.',
+      explanation: 'How it works is the gas that pushes the ink. Choice A says what the pen can do, not how.',
+      formerExplanation: 'How it works is the gas that pushes the ink. The second choice says what the pen can do, not how.',
     },
     {
       skill: SKILL,
@@ -474,7 +485,8 @@ The student wants to explain **why** the dark glasses helped the nurses sleep lo
         'Ngozi Bello, who studies sleep, looked at the sleep of 60 nurses who worked during the night.',
       ],
       answer: 'A',
-      explanation: 'The reason is the effect of morning light on the brain. The second choice gives the result, not the reason.',
+      explanation: 'The reason is the effect of morning light on the brain. Choice B gives the result, not the reason.',
+      formerExplanation: 'The reason is the effect of morning light on the brain. The second choice gives the result, not the reason.',
     },
     {
       skill: SKILL,
@@ -493,7 +505,8 @@ The student wants to emphasize a similarity between *Tidal* and *Harbor*. Which 
         'Both *Tidal* and *Harbor* are played on instruments made from materials connected with the sea.',
       ],
       answer: 'D',
-      explanation: 'Driftwood and ship parts are both connected with the sea. The last choice presents the materials as a difference.',
+      explanation: 'Driftwood and ship parts are both connected with the sea. Choice C presents the materials as a difference.',
+      formerExplanation: 'Driftwood and ship parts are both connected with the sea. The last choice presents the materials as a difference.',
     },
   ],
 };

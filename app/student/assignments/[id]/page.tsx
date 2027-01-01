@@ -21,7 +21,7 @@ export default async function AssignmentPage({ params }: PageProps<'/student/ass
   const id = idOrNotFound((await params).id);
   const { supabase } = await requireRole('student');
   const { data: assignment } = await supabase.from('assignments')
-    .select('kind, status, due_at, completed_at, module_id, modules(title, body), attempts(id)')
+    .select('kind, status, due_at, completed_at, module_id, modules(title, body, quiz_size), attempts(id)')
     .eq('id', id)
     .maybeSingle();
   if (!assignment)
@@ -32,6 +32,8 @@ export default async function AssignmentPage({ params }: PageProps<'/student/ass
     .select('id, type, title, url')
     .eq('module_id', assignment.module_id)
     .order('position').order('title'));
+  const size = assignment.modules?.quiz_size ?? 10;
+  const noun = size === 10 ? 'quiz' : 'exam';
   const showLesson = assignment.kind === 'module';
 
   return (
@@ -49,15 +51,15 @@ export default async function AssignmentPage({ params }: PageProps<'/student/ass
         )}
         <div className="side">
           <div className="quiz-card">
-            <h2>Quiz</h2>
+            <h2>{noun === 'quiz' ? 'Quiz' : 'Exam'}</h2>
             {assignment.status === 'completed' && assignment.attempts
               ? <Link className="button" href={`/student/results/${assignment.attempts.id}`}>See results</Link>
               : (
                 <>
-                  <p>10 questions. You will see the answers after you submit.</p>
+                  <p>{size} questions. You will see the answers after you submit.</p>
                   <ActionForm
                     action={startQuiz.bind(null, id)}
-                    submitLabel={assignment.attempts ? 'Continue quiz' : 'Start quiz'}
+                    submitLabel={`${assignment.attempts ? 'Continue' : 'Start'} ${noun}`}
                   />
                 </>
               )}

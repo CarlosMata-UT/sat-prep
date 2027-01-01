@@ -1,6 +1,6 @@
 // Sets the two roles, links mentor and student, and loads skills and modules.
 // Safe to run again: it adds missing modules. In modules an older version added, it changes
-// only the title and a lesson nobody has edited, never the questions or results.
+// only the title, and a lesson or a faulty explanation nobody has edited, never the questions or results.
 import { createHash } from 'node:crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../lib/supabase/database.types.ts';
@@ -136,15 +136,43 @@ async function updateFormerModule(client: Client, content: SeedModule): Promise<
   return true;
 }
 
+// Replaces explanations that an older version got wrong, unless they have been edited.
+async function fixExplanations(client: Client, moduleId: string, content: SeedModule): Promise<void>
+{
+  const faulty = content.questions.filter((question) => question.formerExplanation);
+  if (faulty.length === 0)
+  {
+    return;
+  }
+  const saved = unwrap(await client.from('questions')
+    .select('id, prompt, answer_keys(explanation)')
+    .eq('module_id', moduleId));
+  let count = 0;
+  for (const { prompt, explanation, formerExplanation } of faulty)
+  {
+    const match = saved.find((row) => row.prompt === prompt && row.answer_keys?.explanation === formerExplanation);
+    if (match)
+    {
+      unwrap(await client.from('answer_keys').update({ explanation }).eq('question_id', match.id).select());
+      count += 1;
+    }
+  }
+  if (count > 0)
+  {
+    console.log(`Corrected ${count} explanations in "${content.title}".`);
+  }
+}
+
 async function seedModule(
   client: Client,
   content: SeedModule,
   skillIds: Map<string, string>,
 ): Promise<void>
 {
-  const existing = unwrap(await client.from('modules').select('id').eq('title', content.title));
-  if (existing.length > 0)
+  const [existing] = unwrap(await client.from('modules').select('id').eq('title', content.title));
+  if (existing)
   {
+    await fixExplanations(client, existing.id, content);
     console.log(`Skipped "${content.title}": it already exists.`);
     return;
   }
@@ -154,7 +182,7 @@ async function seedModule(
   }
 
   const { id } = unwrap(await client.from('modules')
-    .insert({ title: content.title, body: content.body })
+    .insert({ title: content.title, body: content.body, quiz_size: content.quizSize ?? 10 })
     .select('id')
     .single());
   try

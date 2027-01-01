@@ -133,7 +133,8 @@ Based on the texts, how would the author of Text 2 most likely respond to the cl
         'By claiming that visitors learn nothing during a zoo visit',
       ],
       answer: 'A',
-      explanation: 'Text 1 says that visits lead to giving. The survey found no change in plans to give. Knowledge did rise slightly, so the last choice is false.',
+      explanation: 'Text 1 says that visits lead to giving. The survey found no change in plans to give. Knowledge did rise slightly, so choice D is false.',
+      formerExplanation: 'Text 1 says that visits lead to giving. The survey found no change in plans to give. Knowledge did rise slightly, so the last choice is false.',
     },
     {
       skill: SKILL,
@@ -493,7 +494,8 @@ Based on the texts, which statement would the author of Text 2 most likely accep
         'Streetlights have no effect of any kind on the people who live near them.',
       ],
       answer: 'C',
-      explanation: "Crime didn't change, but people's feeling of safety did. The last choice ignores that feeling.",
+      explanation: "Crime didn't change, but people's feeling of safety did. Choice D ignores that feeling.",
+      formerExplanation: "Crime didn't change, but people's feeling of safety did. The last choice ignores that feeling.",
     },
     {
       skill: SKILL,

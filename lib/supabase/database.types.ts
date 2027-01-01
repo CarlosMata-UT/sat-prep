@@ -177,14 +177,14 @@ isOneToOne: false
                   ]
                 },"modules": {
                   Row: {
-                    "body": string,"created_at": string,"id": string,"status": string,"title": string
+                    "body": string,"created_at": string,"id": string,"quiz_size": number,"status": string,"title": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "body"?: string,"created_at"?: string,"id"?: string,"status"?: string,"title": string
+                    "body"?: string,"created_at"?: string,"id"?: string,"quiz_size"?: number,"status"?: string,"title": string
                   }
                   Update: {
-                    "body"?: string,"created_at"?: string,"id"?: string,"status"?: string,"title"?: string
+                    "body"?: string,"created_at"?: string,"id"?: string,"quiz_size"?: number,"status"?: string,"title"?: string
                   }
                   Relationships: [
                     

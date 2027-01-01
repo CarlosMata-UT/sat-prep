@@ -7,6 +7,8 @@ export interface SeedQuestion
   choices: [string, string, string, string];
   answer: Letter;
   explanation: string;
+  // A faulty explanation from an older version, which the seed script replaces.
+  formerExplanation?: string;
 }
 
 export interface SeedResource
@@ -23,6 +25,8 @@ export interface SeedModule
   formerTitle?: string;
   // SHA-256 of the lesson it saved then. The seed script replaces only an unedited lesson.
   formerBodyHash?: string;
+  // Questions per quiz. The default is 10, and unit exams use 20.
+  quizSize?: 10 | 20;
   body: string;
   resources: SeedResource[];
   questions: SeedQuestion[];

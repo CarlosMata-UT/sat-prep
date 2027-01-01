@@ -415,7 +415,7 @@ Which choice best describes a difference in how the two authors view a faithful 
         'The author of Text 1 thinks that translators should be better known, while the author of Text 2 thinks that they should not.',
       ],
       answer: 'A',
-      explanation: 'Text 1 wants translators to stay close to "the words of the original". Text 2 says that the words may change "so that the effect can stay the same". The second choice switches the two authors.',
+      explanation: 'Text 1 wants translators to stay close to "the words of the original". Text 2 says that the words may change "so that the effect can stay the same". Choice B switches the two authors.',
     },
     {
       skill: SKILL_3,

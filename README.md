@@ -27,7 +27,7 @@ You need Node.js 22.18 or later, and Docker running.
    npm run seed
    ```
 
-   Run it again after an update to add new modules. It never changes questions or results,
+   Run it again after an update to add new modules. It never changes questions, answers or results,
    and it replaces a lesson only if nobody has edited it.
 
 5. Start the app and open <http://127.0.0.1:3000>:

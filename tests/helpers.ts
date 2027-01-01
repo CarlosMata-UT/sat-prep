@@ -109,10 +109,10 @@ export class Fixture
   }
 
   // questionsPerSkill [6, 4] makes two skills, with 6 and 4 questions.
-  async module(questionsPerSkill: number[], publish = true): Promise<TestModule>
+  async module(questionsPerSkill: number[], publish = true, quizSize = 10): Promise<TestModule>
   {
     const { id } = must(await admin.from('modules')
-      .insert({ title: `Test ${randomUUID()}`, body: 'Lesson' })
+      .insert({ title: `Test ${randomUUID()}`, body: 'Lesson', quiz_size: quizSize })
       .select('id')
       .single());
     this.moduleIds.push(id);

@@ -11,7 +11,7 @@ export function Bubbles({ marks }: { marks: Mark[] })
   );
 }
 
-// Every quiz has 10 questions, so 70% is 7 bubbles.
+// Each bubble stands for 10%.
 export function ScoreBubbles({ score }: { score: number })
 {
   const right = Math.round(score / 10);

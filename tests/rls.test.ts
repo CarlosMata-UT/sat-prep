@@ -244,6 +244,13 @@ describe('the mentor', () =>
     expect(removed).toHaveLength(1);
   });
 
+  it('cannot publish an exam with fewer than 20 questions', async () =>
+  {
+    const exam = await fixture.module([19], false, 20);
+    const publish = await mentor.client.from('modules').update({ status: 'published' }).eq('id', exam.id);
+    expect(publish.error?.message).toMatch(/at least 20/);
+  });
+
   it('cannot publish a module with fewer than 10 questions, or assign a draft', async () =>
   {
     const publish = await mentor.client.from('modules').update({ status: 'published' }).eq('id', draft.id);

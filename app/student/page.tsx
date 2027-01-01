@@ -11,17 +11,31 @@ export default async function StudentPage()
 {
   const { supabase, profile } = await requireRole('student');
   const assignments = unwrap(await supabase.from('assignments')
-    .select('id, kind, status, due_at, completed_at, modules(title), attempts(score_pct)')
+    .select('id, kind, status, due_at, completed_at, modules(title, quiz_size), attempts(score_pct)')
     .order('due_at'));
   const open = assignments.filter((assignment) => assignment.status !== 'completed');
   const done = assignments.filter((assignment) => assignment.status === 'completed').reverse();
   const [next, ...later] = open;
 
+  function isExam(assignment: typeof assignments[number]): boolean
+  {
+    return assignment.modules?.quiz_size === 20;
+  }
+
+  function kindLabel(assignment: typeof assignments[number]): string
+  {
+    return isExam(assignment) ? 'Unit exam' : describeKind(assignment.kind);
+  }
+
   function actionLabel(assignment: typeof assignments[number]): string
   {
     if (assignment.status === 'in_progress')
     {
-      return 'Continue quiz';
+      return isExam(assignment) ? 'Continue exam' : 'Continue quiz';
+    }
+    if (isExam(assignment))
+    {
+      return 'Open exam';
     }
     return assignment.kind === 'quiz_only' ? 'Open quiz' : 'Open lesson';
   }
@@ -34,7 +48,7 @@ export default async function StudentPage()
         <div>
           <h3><Link href={`/student/assignments/${assignment.id}`}>{assignment.modules?.title}</Link></h3>
           <p className="muted">
-            {describeKind(assignment.kind)} · Due <LocalTime iso={assignment.due_at} />
+            {kindLabel(assignment)} · Due <LocalTime iso={assignment.due_at} />
           </p>
         </div>
         {typeof score === 'number' && (
@@ -54,7 +68,7 @@ export default async function StudentPage()
             ? (
               <>
                 <h2>{next.modules?.title}</h2>
-                <p>{describeKind(next.kind)} · Due <LocalTime iso={next.due_at} /></p>
+                <p>{kindLabel(next)} · Due <LocalTime iso={next.due_at} /></p>
                 <p className="spotlight-action">
                   <Link className="button" href={`/student/assignments/${next.id}`}>{actionLabel(next)}</Link>
                   <StatusBadge assignment={next} />

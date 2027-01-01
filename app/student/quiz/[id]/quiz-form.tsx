@@ -76,7 +76,7 @@ export function QuizForm({ attemptId, questions }: Props)
               ? 'You answered every question.'
               : `Unanswered questions: ${unanswered}. They will be marked incorrect.`}
           </p>
-          <button type="submit" className="primary" disabled={pending}>{pending ? 'Submitting…' : 'Submit quiz'}</button>
+          <button type="submit" className="primary" disabled={pending}>{pending ? 'Submitting…' : 'Submit answers'}</button>
         </div>
       </div>
     </form>

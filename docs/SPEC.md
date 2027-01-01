@@ -136,3 +136,5 @@ The app only recommends. I decide what gets assigned.
 - The course has 8 numbered units. Each lesson teaches one skill and has its own pool
   of 20 questions. Mixed reviews close most units. All lesson and question text is
   original: Khan Academy is linked as a resource, never copied.
+- Each unit ends with an exam on all of its lessons. An exam is a module that draws 20
+  questions from its own pool of 40. Grading and recommendations work as for a quiz.

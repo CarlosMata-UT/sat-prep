@@ -100,14 +100,28 @@ it('covers every SAT skill in the seed modules', () =>
   expect(known.filter((skill) => !used.has(skill))).toEqual([]);
 });
 
+it('never names a choice by its position, which changes when choices are shuffled', () =>
+{
+  const faulty = seedModules.flatMap((module) => module.questions.map((question) => question.explanation))
+    .filter((text) => /(first|second|third|fourth|last) choice/i.test(text));
+  expect(faulty).toEqual([]);
+});
+
+it('asks no question in two modules', () =>
+{
+  const prompts = seedModules.flatMap((module) => module.questions.map((question) => question.prompt));
+  expect(new Set(prompts).size).toBe(prompts.length);
+});
+
 describe.each(seedModules)('seed module "$title"', (module) =>
 {
   const known = Object.values(skills).flatMap((domains) => Object.values(domains).flat());
 
-  it('has 20 distinct questions with known skills and distinct choices', () =>
+  it('has a full pool of distinct questions with known skills and distinct choices', () =>
   {
-    expect(module.questions).toHaveLength(20);
-    expect(new Set(module.questions.map((question) => question.prompt)).size).toBe(20);
+    const pool = (module.quizSize ?? 10) * 2;
+    expect(module.questions).toHaveLength(pool);
+    expect(new Set(module.questions.map((question) => question.prompt)).size).toBe(pool);
     for (const question of module.questions)
     {
       expect(known).toContain(question.skill);
@@ -115,13 +129,21 @@ describe.each(seedModules)('seed module "$title"', (module) =>
     }
   });
 
-  it('covers one skill in a lesson or at least 3 in a review, and uses each answer letter 5 times', () =>
+  it('covers the right number of skills and uses each answer letter equally', () =>
   {
     const count = new Set(module.questions.map((question) => question.skill)).size;
-    expect(module.title.includes('Review:') ? count >= 3 : count === 1).toBe(true);
+    if (module.title.includes('exam'))
+    {
+      expect(module.quizSize).toBe(20);
+      expect(count).toBeGreaterThanOrEqual(2);
+    }
+    else
+    {
+      expect(module.title.includes('Review:') ? count >= 3 : count === 1).toBe(true);
+    }
     for (const letter of ['A', 'B', 'C', 'D'])
     {
-      expect(module.questions.filter((question) => question.answer === letter)).toHaveLength(5);
+      expect(module.questions.filter((question) => question.answer === letter)).toHaveLength(module.questions.length / 4);
     }
   });
 

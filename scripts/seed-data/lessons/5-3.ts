@@ -156,7 +156,8 @@ Which choice most effectively uses data from the table to support the guide's st
         'Adults spent more time than children at all four of the exhibits on the tour.',
       ],
       answer: 'B',
-      explanation: 'The statement compares two groups, so the data must show both. The second and third choices are true but describe only one group. The last is false.',
+      explanation: 'The statement compares two groups, so the data must show both. Choices A and C are true but describe only one group. Choice D is false.',
+      formerExplanation: 'The statement compares two groups, so the data must show both. The second and third choices are true but describe only one group. The last is false.',
     },
     {
       skill: SKILL,
@@ -310,7 +311,8 @@ Which choice most effectively uses data from the table to support the botanist's
         'At 20 days, clay had 15 sprouts, while sand had 30 and compost had 72 sprouts.',
       ],
       answer: 'B',
-      explanation: 'The point has two parts: a slow start and nearly catching up. Only the first choice gives both the early and the late numbers for clay and sand.',
+      explanation: 'The point has two parts: a slow start and nearly catching up. Only choice B gives both the early and the late numbers for clay and sand.',
+      formerExplanation: 'The point has two parts: a slow start and nearly catching up. Only the first choice gives both the early and the late numbers for clay and sand.',
     },
     {
       skill: SKILL,
@@ -400,7 +402,8 @@ Which choice most effectively uses data from the table to support the planner's 
         'In 2005, bicycles were used by a smaller percentage of residents than walking was.',
       ],
       answer: 'C',
-      explanation: 'The claim is about growth in bicycle use over time. Only the first choice shows that change.',
+      explanation: 'The claim is about growth in bicycle use over time. Only choice C shows that change.',
+      formerExplanation: 'The claim is about growth in bicycle use over time. Only the first choice shows that change.',
     },
     {
       skill: SKILL,
@@ -622,7 +625,8 @@ Which choice most effectively uses data from the table to support the researcher
         'Scores rose by 6 points from group 1 to group 2, when sleep increased by 1 hour.',
       ],
       answer: 'A',
-      explanation: '"Up to a point" needs a rise that then levels off. The first choice shows both parts.',
+      explanation: '"Up to a point" needs a rise that then levels off. Choice A shows both parts.',
+      formerExplanation: '"Up to a point" needs a rise that then levels off. The first choice shows both parts.',
     },
     {
       skill: SKILL,

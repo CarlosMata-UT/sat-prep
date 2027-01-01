@@ -15,7 +15,7 @@ export default async function ModulePage({ params }: PageProps<'/mentor/modules/
   const id = idOrNotFound((await params).id);
   const { supabase } = await requireRole('mentor');
   const { data: module } = await supabase.from('modules')
-    .select('id, title, body, status, module_skills(skill_id, skills(name))')
+    .select('id, title, body, status, quiz_size, module_skills(skill_id, skills(name))')
     .eq('id', id)
     .maybeSingle();
   if (!module)
@@ -93,7 +93,7 @@ export default async function ModulePage({ params }: PageProps<'/mentor/modules/
             <p>
               {published
                 ? 'You can assign this module. Moving it back to draft stops new assignments but keeps existing ones.'
-                : 'Publish this module to assign it. It needs at least 10 questions.'}
+                : `Publish this module to assign it. It needs at least ${module.quiz_size} questions.`}
             </p>
             <ActionForm
               key={module.status}
@@ -107,7 +107,10 @@ export default async function ModulePage({ params }: PageProps<'/mentor/modules/
             <a href="#resources">Resources</a>
             <a href="#questions">Questions</a>
           </nav>
-          <p><strong>{questions.length} questions.</strong> The target is 20.</p>
+          <p>
+            <strong>{questions.length} questions.</strong> The target is {module.quiz_size * 2}, and each
+            {' '}{module.quiz_size === 10 ? 'quiz' : 'exam'} uses {module.quiz_size}.
+          </p>
           <ul className="list skill-counts">
             {module.module_skills.map((row) => (
               <li key={row.skill_id}>

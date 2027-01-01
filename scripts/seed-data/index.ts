@@ -1,4 +1,4 @@
-// The whole course in order: one-skill lessons, then mixed reviews of each unit.
+// The whole course in order: one-skill lessons, mixed reviews and an exam for each unit.
 import { craftModule } from './craft.ts';
 import { evidenceModule } from './evidence.ts';
 import { geometryModule } from './geometry.ts';
@@ -9,6 +9,14 @@ import { quadraticsModule } from './quadratics.ts';
 import { ratiosModule } from './ratios.ts';
 import { statisticsModule } from './statistics.ts';
 import { writingModule } from './writing.ts';
+import { exam1 } from './exams/unit-1.ts';
+import { exam2 } from './exams/unit-2.ts';
+import { exam3 } from './exams/unit-3.ts';
+import { exam4 } from './exams/unit-4.ts';
+import { exam5 } from './exams/unit-5.ts';
+import { exam6 } from './exams/unit-6.ts';
+import { exam7 } from './exams/unit-7.ts';
+import { exam8 } from './exams/unit-8.ts';
 import { lesson1_1 } from './lessons/1-1.ts';
 import { lesson1_2 } from './lessons/1-2.ts';
 import { lesson1_3 } from './lessons/1-3.ts';
@@ -48,12 +56,12 @@ import { lesson8_4 } from './lessons/8-4.ts';
 import type { SeedModule } from './types.ts';
 
 export const seedModules: SeedModule[] = [
-  lesson1_1, lesson1_2, lesson1_3, lesson1_4, lesson1_5, linearModule, inequalitiesModule,
-  lesson2_1, lesson2_2, lesson2_3, lesson2_4, lesson2_5, lesson2_6, lesson2_7, quadraticsModule,
-  lesson3_1, lesson3_2, lesson3_3, lesson3_4, lesson3_5, lesson3_6, lesson3_7, ratiosModule, statisticsModule,
-  lesson4_1, lesson4_2, lesson4_3, lesson4_4, geometryModule,
-  lesson5_1, lesson5_2, lesson5_3, lesson5_4, evidenceModule,
-  lesson6_1, lesson6_2, lesson6_3, craftModule,
-  lesson7_1, lesson7_2,
-  lesson8_1, lesson8_2, lesson8_3, lesson8_4, grammarModule, writingModule,
+  lesson1_1, lesson1_2, lesson1_3, lesson1_4, lesson1_5, linearModule, inequalitiesModule, exam1,
+  lesson2_1, lesson2_2, lesson2_3, lesson2_4, lesson2_5, lesson2_6, lesson2_7, quadraticsModule, exam2,
+  lesson3_1, lesson3_2, lesson3_3, lesson3_4, lesson3_5, lesson3_6, lesson3_7, ratiosModule, statisticsModule, exam3,
+  lesson4_1, lesson4_2, lesson4_3, lesson4_4, geometryModule, exam4,
+  lesson5_1, lesson5_2, lesson5_3, lesson5_4, evidenceModule, exam5,
+  lesson6_1, lesson6_2, lesson6_3, craftModule, exam6,
+  lesson7_1, lesson7_2, exam7,
+  lesson8_1, lesson8_2, lesson8_3, lesson8_4, grammarModule, writingModule, exam8,
 ];

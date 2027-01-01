@@ -30,7 +30,7 @@ export default async function ResultsPage({ params }: PageProps<'/student/result
           <p className="score"><strong>{attempt.score_pct}%</strong> {correct} of {rows.length} correct</p>
         )}
       >
-        <p>Quiz results</p>
+        <p>Results</p>
       </PageHeader>
       <div className="quiz">
         <QuizSheet
