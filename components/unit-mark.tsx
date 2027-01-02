@@ -1,9 +1,5 @@
-// A unit's number in a filled answer bubble, colored by section.
-export function UnitMark({ number, section }: { number: string; section: string })
+// A unit's number in a filled answer bubble, in the unit's own color.
+export function UnitMark({ number }: { number: string })
 {
-  return (
-    <span className={`unit-mark ${section === 'Math' ? 'math' : 'reading'}`} aria-hidden="true">
-      {number || '–'}
-    </span>
-  );
+  return <span className={`unit-mark unit-${number}`} aria-hidden="true">{number || '–'}</span>;
 }

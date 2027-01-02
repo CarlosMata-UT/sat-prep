@@ -6,8 +6,8 @@
   --line: #dcdfe8;
   --card: #ffffff;
   --tint: #f2f4f9;
-  --band: #ffc93c;
-  --marker: #fff0bf;
+  --band: #7fdfcd;
+  --marker: #dcf6f0;
   --accent: #2c43cf;
   --accent-deep: #1e2f9c;
   --active-soft: #e8ecff;
@@ -50,6 +50,48 @@ main > *
 {
   grid-column: 2;
   min-width: 0;
+}
+
+/* One color per unit, used wherever the unit appears */
+
+.unit-1
+{
+  --unit: #2c43cf;
+}
+
+.unit-2
+{
+  --unit: #7436b5;
+}
+
+.unit-3
+{
+  --unit: #0b746d;
+}
+
+.unit-4
+{
+  --unit: #b4441c;
+}
+
+.unit-5
+{
+  --unit: #b3264a;
+}
+
+.unit-6
+{
+  --unit: #98308c;
+}
+
+.unit-7
+{
+  --unit: #1c6a9e;
+}
+
+.unit-8
+{
+  --unit: #2d7539;
 }
 
 main.narrow
@@ -139,11 +181,29 @@ code
   align-items: center;
   gap: 0.25rem 2rem;
   padding: 1rem max(1rem, calc(50vw - 33rem));
+  background: var(--accent);
+  color: #ffffff;
 }
 
-.site-header a
+.site-header :focus-visible, .page-head :focus-visible
 {
-  color: var(--ink);
+  outline-color: #ffffff;
+}
+
+.site-header .bubbles i
+{
+  background: transparent;
+  border-color: #ffffff;
+}
+
+.site-header .bubbles .filled
+{
+  background: #ffffff;
+}
+
+.site-header a, .site-header button.plain
+{
+  color: #ffffff;
   text-decoration: none;
 }
 
@@ -174,7 +234,7 @@ code
 
 .site-header nav a:hover
 {
-  border-bottom-color: var(--line);
+  border-bottom-color: #8e9cf0;
 }
 
 .site-header nav a[aria-current]
@@ -187,7 +247,7 @@ code
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: var(--muted);
+  color: #ffffff;
 }
 
 .account form
@@ -195,9 +255,30 @@ code
   margin: 0;
 }
 
+/* The header's color runs on behind the page title. */
 .page-head
 {
-  margin: 2rem 0 2.5rem;
+  grid-column: 1 / -1;
+  margin: 0 0 2.5rem;
+  padding: 1.5rem max(1rem, calc(50% - 33rem)) 2.25rem;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.page-head .back, .page-head .badge
+{
+  color: #ffffff;
+}
+
+.page-head .button
+{
+  background: #ffffff;
+  color: var(--accent);
+}
+
+.page-head .button:hover
+{
+  background: var(--active-soft);
 }
 
 .page-head-inner
@@ -252,7 +333,7 @@ code
   display: grid;
   grid-template-columns: minmax(0, 1fr) 25rem;
   gap: 2rem;
-  margin-top: 0.5rem;
+  margin-top: 2rem;
   padding: 2.75rem 2rem 2.75rem 3rem;
   background: var(--band);
   border-radius: 1.5rem;
@@ -576,21 +657,12 @@ main.login > *
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
+  background: var(--unit, var(--muted));
   border-radius: 50%;
   color: #ffffff;
   font-size: 1.0625rem;
   font-weight: 650;
   line-height: 1;
-}
-
-.unit-mark.math
-{
-  background: var(--accent);
-}
-
-.unit-mark.reading
-{
-  background: #ab3d58;
 }
 
 .module-number
@@ -617,9 +689,9 @@ main.login > *
 .unit-card
 {
   margin-top: 1.25rem;
-  background: var(--tint);
+  background: var(--unit, var(--muted));
   border-radius: 1rem;
-  padding: 0.5rem;
+  padding: 0.25rem;
 }
 
 .unit-head
@@ -627,7 +699,14 @@ main.login > *
   display: flex;
   align-items: center;
   gap: 0.875rem;
-  padding: 0.625rem 0.75rem 0.875rem;
+  padding: 0.875rem 1rem;
+  color: #ffffff;
+}
+
+.unit-head .unit-mark
+{
+  background: #ffffff;
+  color: var(--unit, var(--muted));
 }
 
 .unit-head h3
@@ -638,7 +717,6 @@ main.login > *
 .unit-head p
 {
   margin: 0.125rem 0 0;
-  color: var(--muted);
   font-size: 0.9375rem;
 }
 
@@ -647,7 +725,7 @@ main.login > *
   margin: 0;
   padding: 0.25rem 0;
   background: #ffffff;
-  border-radius: 0.625rem;
+  border-radius: 0.8rem;
   list-style: none;
 }
 
@@ -661,7 +739,7 @@ main.login > *
 
 .unit-card li:hover
 {
-  background: var(--active-soft);
+  background: var(--tint);
 }
 
 .unit-card .module-number
@@ -682,7 +760,7 @@ main.login > *
 
 .unit-card li a:hover
 {
-  color: var(--accent);
+  color: var(--unit, var(--accent));
   text-decoration: underline;
 }
 
@@ -690,7 +768,7 @@ main.login > *
 {
   flex: none;
   padding: 0.5rem;
-  color: var(--accent);
+  color: var(--unit, var(--accent));
 }
 
 .kind, .draft
@@ -874,7 +952,7 @@ main.login > *
   gap: 1rem 3rem;
   margin-top: 2.5rem;
   padding-top: 1.75rem;
-  border-top: 3px solid var(--ink);
+  border-top: 3px solid var(--accent);
 }
 
 .concerns-head p
@@ -905,8 +983,8 @@ main.login > *
 
 .retake_quiz .concern
 {
-  --tone: #7a5400;
-  background: var(--marker);
+  --tone: var(--accent);
+  background: var(--active-soft);
 }
 
 .review_skill .concern
@@ -1965,7 +2043,8 @@ details > .list
 
   .page-head
   {
-    margin: 1rem 0 1.75rem;
+    margin: 0 0 1.75rem;
+    padding-top: 1rem;
   }
 
   .score

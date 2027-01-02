@@ -40,9 +40,9 @@ export default async function ModulesPage()
           <section key={section}>
             <h2>{section}</h2>
             {units.filter((unit) => unit.section === section).map((unit) => (
-              <div key={unit.key} className="unit-card">
+              <div key={unit.key} className={`unit-card unit-${unit.number}`}>
                 <div className="unit-head">
-                  <UnitMark number={unit.number} section={section} />
+                  <UnitMark number={unit.number} />
                   <div>
                     <h3>{unit.name}</h3>
                     <p>{describeContents(unit)}</p>

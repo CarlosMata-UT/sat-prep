@@ -6,7 +6,7 @@ export function AnswerSheet()
   return (
     <svg className="answer-sheet" viewBox="0 0 400 290" aria-hidden="true">
       <g transform="rotate(-7 150 140)">
-        <rect x="52" y="30" width="196" height="236" rx="10" fill="#d99a00" opacity="0.45" />
+        <rect x="52" y="30" width="196" height="236" rx="10" fill="#178574" opacity="0.45" />
         <rect x="42" y="20" width="196" height="236" rx="10" fill="#ffffff" />
         <rect x="42" y="20" width="196" height="26" rx="10" fill="#f58aa0" />
         <rect x="42" y="36" width="196" height="10" fill="#f58aa0" />

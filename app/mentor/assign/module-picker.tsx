@@ -68,7 +68,7 @@ export function ModulePicker({ students, units, notes, studentId, moduleId }: Pr
                 type="button" className="plain" aria-expanded={open} disabled={words.length > 0}
                 onClick={() => setOpenUnit(open ? undefined : unit.key)}
               >
-                <UnitMark number={unit.number} section={unit.section} />
+                <UnitMark number={unit.number} />
                 <span>{unit.name}</span>
                 <span className="picker-count">{unit.items.length}</span>
               </button>
