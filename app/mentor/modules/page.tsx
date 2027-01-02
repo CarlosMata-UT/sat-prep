@@ -1,58 +1,69 @@
 import Link from 'next/link';
 import { PageHeader } from '@/components/page-header';
+import { UnitMark } from '@/components/unit-mark';
 import { requireRole } from '@/lib/auth';
+import { groupIntoUnits, type ModuleKind, type Unit } from '@/lib/curriculum';
 import { unwrap } from '@/lib/errors';
+
+const KINDS: [ModuleKind, string, string][] = [
+  ['lesson', 'lesson', 'lessons'],
+  ['review', 'review', 'reviews'],
+  ['exam', 'exam', 'exams'],
+];
+
+function describeContents(unit: Unit<unknown>): string
+{
+  return KINDS.flatMap(([kind, one, many]) =>
+  {
+    const count = unit.items.filter((item) => item.kind === kind).length;
+    return count > 0 ? `${count} ${count === 1 ? one : many}` : [];
+  }).join(', ');
+}
 
 export default async function ModulesPage()
 {
   const { supabase } = await requireRole('mentor');
   const modules = unwrap(await supabase.from('modules')
-    .select('id, title, status, questions(count), module_skills(skills(section, domain))')
-    .order('title'));
-  const sectionOf = (module: typeof modules[number]) => module.module_skills[0]?.skills?.section ?? 'No skills yet';
-  const sections = [...new Set(modules.map(sectionOf))].sort();
-
-  // The domain most of the module's skills belong to. Reviews can include a skill from another one.
-  function domainOf(module: typeof modules[number]): string
-  {
-    const domains = module.module_skills.flatMap((item) => item.skills?.domain ?? []);
-    const count = (domain: string) => domains.filter((item) => item === domain).length;
-    return domains.sort((a, b) => count(b) - count(a) || a.localeCompare(b))[0] ?? 'Other';
-  }
-
-  // In the order of the modules' titles, which are numbered.
-  function domainsIn(section: string): [string, typeof modules][]
-  {
-    const groups = new Map<string, typeof modules>();
-    for (const item of modules.filter((module) => sectionOf(module) === section))
-    {
-      const domain = domainOf(item);
-      groups.set(domain, [...(groups.get(domain) ?? []), item]);
-    }
-    return [...groups];
-  }
+    .select('id, title, status, questions(count), module_skills(skills(section, domain))'))
+    .map((module) => ({ ...module, skills: module.module_skills.flatMap((row) => row.skills ?? []) }));
+  const units = groupIntoUnits(modules);
+  const sections = [...new Set(units.map((unit) => unit.section))];
 
   return (
     <>
-      <PageHeader title="Modules" aside={<Link className="button" href="/mentor/modules/new">New module</Link>} />
+      <PageHeader title="Modules" aside={<Link className="button" href="/mentor/modules/new">New module</Link>}>
+        <p>Open a module to edit it, or assign it from here.</p>
+      </PageHeader>
       {modules.length === 0 && <p className="empty">There are no modules yet.</p>}
-      <div className="columns">
+      <div className="course">
         {sections.map((section) => (
           <section key={section}>
             <h2>{section}</h2>
-            {domainsIn(section).map(([domain, group]) => (
-              <div key={domain}>
-                <h3 className="unit">{domain}</h3>
-                <ul className="list">
-                  {group.map((module) => (
-                    <li key={module.id} className="entry">
-                      <div>
-                        <h4><Link href={`/mentor/modules/${module.id}`}>{module.title}</Link></h4>
-                        <p className="muted">{module.questions[0]?.count ?? 0} questions</p>
-                      </div>
-                      <span className={`badge ${module.status === 'published' ? 'good' : ''}`}>
-                        {module.status === 'published' ? 'Published' : 'Draft'}
-                      </span>
+            {units.filter((unit) => unit.section === section).map((unit) => (
+              <div key={unit.key} className="unit-card">
+                <div className="unit-head">
+                  <UnitMark number={unit.number} section={section} />
+                  <div>
+                    <h3>{unit.name}</h3>
+                    <p>{describeContents(unit)}</p>
+                  </div>
+                </div>
+                <ul>
+                  {unit.items.map(({ module, number, name, kind }) => (
+                    <li key={module.id}>
+                      <span className="module-number">{number}</span>
+                      <Link href={`/mentor/modules/${module.id}`}>{name}</Link>
+                      {kind === 'review' && <span className="kind">Review</span>}
+                      {module.status === 'published'
+                        ? (
+                          <Link
+                            className="assign-link" href={`/mentor/assign?module=${module.id}`}
+                            aria-label={`Assign ${module.title}`}
+                          >
+                            Assign
+                          </Link>
+                        )
+                        : <span className="draft">Draft, {module.questions[0]?.count ?? 0} questions</span>}
                     </li>
                   ))}
                 </ul>

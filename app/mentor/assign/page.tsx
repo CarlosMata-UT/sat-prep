@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { z } from 'zod';
+import { ModulePicker } from './module-picker';
 import { createAssignment } from '../actions';
 import { ScheduleFields } from '../schedule-fields';
 import { ActionForm } from '@/components/action-form';
 import { PageHeader } from '@/components/page-header';
 import { requireRole } from '@/lib/auth';
+import { groupIntoUnits } from '@/lib/curriculum';
 import { unwrap } from '@/lib/errors';
 
 // The Assign button on "Needs attention" fills in the form through the URL.
@@ -18,12 +20,21 @@ export default async function AssignPage({ searchParams }: PageProps<'/mentor/as
 {
   const prefill = prefillSchema.parse(await searchParams);
   const { supabase } = await requireRole('mentor');
-  const [studentResult, moduleResult] = await Promise.all([
+  const [studentResult, moduleResult, openResult, reviewResult] = await Promise.all([
     supabase.from('profiles').select('id, name').eq('role', 'student').order('name'),
-    supabase.from('modules').select('id, title').eq('status', 'published').order('title'),
+    supabase.from('modules')
+      .select('id, title, module_skills(skills(section, domain))')
+      .eq('status', 'published'),
+    supabase.from('assignments').select('student_id, module_id').neq('status', 'completed'),
+    supabase.from('module_review').select('student_id, module_id, score_pct'),
   ]);
   const students = unwrap(studentResult);
-  const modules = unwrap(moduleResult);
+  const modules = unwrap(moduleResult).map(({ id, title, module_skills: rows }) =>
+    ({ id, title, skills: rows.flatMap((row) => row.skills ?? []) }));
+  const notes = Object.fromEntries([
+    ...unwrap(reviewResult).map((row) => [`${row.student_id}/${row.module_id}`, `Last score ${row.score_pct}%`]),
+    ...unwrap(openResult).map((row) => [`${row.student_id}/${row.module_id}`, 'Already assigned']),
+  ]);
 
   if (students.length === 0 || modules.length === 0)
   {
@@ -48,20 +59,12 @@ export default async function AssignPage({ searchParams }: PageProps<'/mentor/as
   return (
     <>
       <PageHeader title="Assign a module" />
-      <div className="panel form-card">
+      <div className="assign">
         <ActionForm action={createAssignment} submitLabel="Assign">
-          <label>
-            Student
-            <select name="studentId" defaultValue={prefill.student}>
-              {students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}
-            </select>
-          </label>
-          <label>
-            Module
-            <select name="moduleId" defaultValue={prefill.module}>
-              {modules.map((module) => <option key={module.id} value={module.id}>{module.title}</option>)}
-            </select>
-          </label>
+          <ModulePicker
+            students={students} units={groupIntoUnits(modules)} notes={notes}
+            studentId={prefill.student} moduleId={prefill.module}
+          />
           <ScheduleFields kind={prefill.kind} releaseAt={new Date().toISOString()} />
         </ActionForm>
       </div>

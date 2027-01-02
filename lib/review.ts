@@ -23,6 +23,20 @@ export function describeRecommendation(recommendation: Recommendation): string
   return LABELS[recommendation];
 }
 
+// The rule behind each recommendation, in words.
+const REASONS: Record<Recommendation, string> = {
+  work_together: 'Still below 80% after three or more attempts.',
+  redo_module: 'Below 60%, or still below 80% on the second attempt.',
+  retake_quiz: 'Close to passing: between 60% and 80% on the first attempt.',
+  review_skill: 'Scored 80% or higher, but missed at least half the questions on one skill.',
+  passed: 'Scored 80% or higher with no weak skill.',
+};
+
+export function explainRecommendation(recommendation: Recommendation): string
+{
+  return REASONS[recommendation];
+}
+
 export function suggestedKind(recommendation: Recommendation): 'module' | 'quiz_only'
 {
   return recommendation === 'retake_quiz' ? 'quiz_only' : 'module';
